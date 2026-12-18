@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect } from "react";
 import {
   BookOpen,
   Church,
@@ -12,25 +12,10 @@ import {
   StickyNote,
   Volume2,
   VolumeX,
-  Check,
-  Search,
   Send,
-  Sparkles,
-  Trash2,
-  Mic,
-  MicOff,
-  Plus,
-  MapPin,
-  Phone,
-  Clock,
-  Info,
   X,
   Cloud,
 } from "lucide-react";
-
-const appId = typeof __app_id !== "undefined" ? __app_id : "the-word-bible-app";
-let auth = null;
-let db = null;
 
 const LANGS = [
   { id: "en", label: "English", speech: "en-US" },
@@ -52,72 +37,18 @@ const TABS = [
 ];
 
 const BOOKS = [
-  { id: 1, name: "Genesis", testament: "ot", chapters: 50, author: "Moses", audience: "Israelites after the Exodus", date: "c. 1445–1405 BC", location: "Wilderness of Sinai", purpose: "To reveal God as Creator and trace His covenant promises through Abraham, Isaac, Jacob, and Joseph.", setting: "Recorded as Israel prepared to enter the Promised Land.", geography: "Mesopotamia, Canaan, and Egypt." },
-  { id: 2, name: "Exodus", testament: "ot", chapters: 40, author: "Moses", audience: "Israelites", date: "c. 1445–1405 BC", location: "Sinai Peninsula", purpose: "To show God's redemption of Israel from slavery and the giving of the Law.", setting: "After 400 years in Egypt.", geography: "Egypt, Red Sea, Mount Sinai." },
-  { id: 3, name: "Leviticus", testament: "ot", chapters: 27, author: "Moses", audience: "Israel & Priests", date: "c. 1445–1405 BC", location: "Mount Sinai", purpose: "To teach a redeemed people how to live holy lives.", setting: "Given after the Tabernacle was completed.", geography: "Wilderness of Sinai." },
-  { id: 4, name: "Numbers", testament: "ot", chapters: 36, author: "Moses", audience: "Israelites", date: "c. 1445–1405 BC", location: "Wilderness / Moab", purpose: "To record Israel's wilderness journey and God's faithfulness.", setting: "Forty years between Sinai and Canaan.", geography: "Sinai to Moab." },
-  { id: 5, name: "Deuteronomy", testament: "ot", chapters: 34, author: "Moses", audience: "New generation of Israel", date: "c. 1406 BC", location: "Plains of Moab", purpose: "To renew the covenant before entering Canaan.", setting: "Moses' farewell sermons.", geography: "East bank of the Jordan." },
-  { id: 6, name: "Joshua", testament: "ot", chapters: 24, author: "Joshua", audience: "Israel in Canaan", date: "c. 1400–1370 BC", location: "Canaan", purpose: "To show God faithfully giving the Promised Land.", setting: "Conquest and settlement of Canaan.", geography: "Jericho, Shiloh, Shechem." },
-  { id: 7, name: "Judges", testament: "ot", chapters: 21, author: "Samuel (trad.)", audience: "Israel", date: "c. 1050–1000 BC", location: "Israel", purpose: "To show the cycle of sin, oppression, repentance, and deliverance.", setting: "Period before the monarchy.", geography: "Hill country of Canaan." },
-  { id: 8, name: "Ruth", testament: "ot", chapters: 4, author: "Samuel (trad.)", audience: "Israel", date: "c. 1010 BC", location: "Bethlehem / Moab", purpose: "To reveal God's loyal love and the lineage of David.", setting: "Days of the Judges.", geography: "Moab and Bethlehem." },
-  { id: 9, name: "1 Samuel", testament: "ot", chapters: 31, author: "Samuel, Nathan, Gad", audience: "Israel", date: "c. 930 BC", location: "Israel", purpose: "Transition from judges to kingship.", setting: "Rise of Samuel, Saul, and David.", geography: "Ramah, Shiloh, Judah." },
-  { id: 10, name: "2 Samuel", testament: "ot", chapters: 24, author: "Nathan & Gad", audience: "Israel", date: "c. 930 BC", location: "Jerusalem / Judah", purpose: "David's reign and the Davidic Covenant.", setting: "Jerusalem established as capital.", geography: "Hebron and Jerusalem." },
-  { id: 11, name: "1 Kings", testament: "ot", chapters: 22, author: "Jeremiah (trad.)", audience: "Exiles in Babylon", date: "c. 560 BC", location: "Judah / Babylon", purpose: "Solomon's temple and the divided kingdom.", setting: "Explains the exile.", geography: "Jerusalem, Samaria." },
-  { id: 12, name: "2 Kings", testament: "ot", chapters: 25, author: "Jeremiah (trad.)", audience: "Exiles in Babylon", date: "c. 560 BC", location: "Judah / Babylon", purpose: "Fall of both kingdoms due to idolatry.", setting: "Assyrian and Babylonian captivities.", geography: "Israel, Judah, Babylon." },
-  { id: 13, name: "1 Chronicles", testament: "ot", chapters: 29, author: "Ezra (trad.)", audience: "Returned exiles", date: "c. 450 BC", location: "Jerusalem", purpose: "God's covenant and David's worship order.", setting: "Post-exilic community.", geography: "Judah and Jerusalem." },
-  { id: 14, name: "2 Chronicles", testament: "ot", chapters: 36, author: "Ezra (trad.)", audience: "Returned exiles", date: "c. 450 BC", location: "Jerusalem", purpose: "The temple and hope of restoration.", setting: "Post-exilic encouragement.", geography: "Jerusalem and Judah." },
-  { id: 15, name: "Ezra", testament: "ot", chapters: 10, author: "Ezra", audience: "Post-exilic Jews", date: "c. 440 BC", location: "Jerusalem", purpose: "Return from Babylon and rebuilding the temple.", setting: "Persian decree.", geography: "Babylon to Jerusalem." },
-  { id: 16, name: "Nehemiah", testament: "ot", chapters: 13, author: "Nehemiah", audience: "Post-exilic Jews", date: "c. 430 BC", location: "Jerusalem", purpose: "Rebuilding Jerusalem's walls.", setting: "Under Persian rule.", geography: "Susa and Jerusalem." },
-  { id: 17, name: "Esther", testament: "ot", chapters: 10, author: "Mordecai (trad.)", audience: "Jews in exile", date: "c. 460 BC", location: "Susa (Persia)", purpose: "God's hidden providence protecting His people.", setting: "Reign of Xerxes.", geography: "Persian Empire, Susa." },
-  { id: 18, name: "Job", testament: "ot", chapters: 42, author: "Unknown", audience: "All believers", date: "c. 2000–1800 BC", location: "Land of Uz", purpose: "God's sovereignty in suffering.", setting: "Patriarchal era.", geography: "Land of Uz." },
-  { id: 19, name: "Psalms", testament: "ot", chapters: 150, author: "David, Asaph & others", audience: "God's people", date: "c. 1440–500 BC", location: "Jerusalem", purpose: "Inspired prayers and praises.", setting: "Tabernacle and Temple worship.", geography: "Jerusalem, Zion." },
-  { id: 20, name: "Proverbs", testament: "ot", chapters: 31, author: "Solomon & others", audience: "Seekers of wisdom", date: "c. 970–700 BC", location: "Jerusalem", purpose: "Practical wisdom in the fear of the Lord.", setting: "Royal court instruction.", geography: "Jerusalem and Judah." },
-  { id: 21, name: "Ecclesiastes", testament: "ot", chapters: 12, author: "Solomon", audience: "All humanity", date: "c. 935 BC", location: "Jerusalem", purpose: "Life under the sun is fleeting without God.", setting: "Solomon's reflections.", geography: "Jerusalem." },
-  { id: 22, name: "Song of Solomon", testament: "ot", chapters: 8, author: "Solomon", audience: "Israel", date: "c. 960 BC", location: "Jerusalem", purpose: "Covenant love reflecting Christ and the Church.", setting: "Poetic celebration.", geography: "Jerusalem, Sharon." },
-  { id: 23, name: "Isaiah", testament: "ot", chapters: 66, author: "Isaiah", audience: "Judah & nations", date: "c. 740–680 BC", location: "Jerusalem", purpose: "Call to repentance and Messianic prophecy.", setting: "Assyrian threat.", geography: "Jerusalem." },
-  { id: 24, name: "Jeremiah", testament: "ot", chapters: 52, author: "Jeremiah", audience: "Judah before exile", date: "c. 627–585 BC", location: "Jerusalem / Egypt", purpose: "Warning of judgment and New Covenant promise.", setting: "Before 586 BC fall.", geography: "Anathoth, Jerusalem." },
-  { id: 25, name: "Lamentations", testament: "ot", chapters: 5, author: "Jeremiah", audience: "Exiles", date: "c. 586 BC", location: "Jerusalem", purpose: "Grieving Jerusalem's fall with hope in God's mercy.", setting: "After Babylonian siege.", geography: "Jerusalem." },
-  { id: 26, name: "Ezekiel", testament: "ot", chapters: 48, author: "Ezekiel", audience: "Exiles in Babylon", date: "c. 593–571 BC", location: "Babylon", purpose: "God's glory, judgment, and restoration.", setting: "Exiled priest.", geography: "Babylon (Kebar River)." },
-  { id: 27, name: "Daniel", testament: "ot", chapters: 12, author: "Daniel", audience: "Exiles in Babylon", date: "c. 535 BC", location: "Babylon", purpose: "God's sovereignty over empires.", setting: "Babylonian & Persian courts.", geography: "Babylon, Susa." },
-  { id: 28, name: "Hosea", testament: "ot", chapters: 14, author: "Hosea", audience: "Northern Kingdom", date: "c. 755–715 BC", location: "Israel", purpose: "God's relentless love for the unfaithful.", setting: "Before Assyrian conquest.", geography: "Israel." },
-  { id: 29, name: "Joel", testament: "ot", chapters: 3, author: "Joel", audience: "Judah", date: "c. 835 BC", location: "Jerusalem", purpose: "Repentance and outpouring of the Spirit.", setting: "Locust plague.", geography: "Judah." },
-  { id: 30, name: "Amos", testament: "ot", chapters: 9, author: "Amos", audience: "Israel", date: "c. 760 BC", location: "Bethel", purpose: "Call for justice and righteousness.", setting: "Under Jeroboam II.", geography: "Tekoa to Bethel." },
-  { id: 31, name: "Obadiah", testament: "ot", chapters: 1, author: "Obadiah", audience: "Edom & Judah", date: "c. 586 BC", location: "Judah", purpose: "Judgment on Edom's pride.", setting: "After Jerusalem fell.", geography: "Edom." },
-  { id: 32, name: "Jonah", testament: "ot", chapters: 4, author: "Jonah", audience: "Israel", date: "c. 760 BC", location: "Nineveh", purpose: "God's mercy to the Gentiles.", setting: "Prophet sent to Assyria.", geography: "Joppa, Nineveh." },
-  { id: 33, name: "Micah", testament: "ot", chapters: 7, author: "Micah", audience: "Judah & Israel", date: "c. 735–700 BC", location: "Moresheth", purpose: "Justice and Messiah's birth in Bethlehem.", setting: "Contemporary of Isaiah.", geography: "Judah, Bethlehem." },
-  { id: 34, name: "Nahum", testament: "ot", chapters: 3, author: "Nahum", audience: "Judah & Nineveh", date: "c. 663–612 BC", location: "Judah", purpose: "Nineveh's downfall.", setting: "Century after Jonah.", geography: "Nineveh." },
-  { id: 35, name: "Habakkuk", testament: "ot", chapters: 3, author: "Habakkuk", audience: "Judah", date: "c. 607 BC", location: "Judah", purpose: "The righteous shall live by faith.", setting: "Rise of Babylon.", geography: "Judah." },
-  { id: 36, name: "Zephaniah", testament: "ot", chapters: 3, author: "Zephaniah", audience: "Judah", date: "c. 630 BC", location: "Jerusalem", purpose: "Day of the Lord and humble remnant.", setting: "Reign of Josiah.", geography: "Jerusalem." },
-  { id: 37, name: "Haggai", testament: "ot", chapters: 2, author: "Haggai", audience: "Returned exiles", date: "520 BC", location: "Jerusalem", purpose: "Finish rebuilding the temple.", setting: "Stalled work.", geography: "Jerusalem." },
-  { id: 38, name: "Zechariah", testament: "ot", chapters: 14, author: "Zechariah", audience: "Returned exiles", date: "520–480 BC", location: "Jerusalem", purpose: "Messianic visions encouraging rebuilding.", setting: "Alongside Haggai.", geography: "Jerusalem." },
-  { id: 39, name: "Malachi", testament: "ot", chapters: 4, author: "Malachi", audience: "Post-exilic Jews", date: "c. 430 BC", location: "Jerusalem", purpose: "Confronting spiritual apathy.", setting: "Final OT prophet.", geography: "Jerusalem." },
-  { id: 40, name: "Matthew", testament: "nt", chapters: 28, author: "Matthew", audience: "Jewish believers", date: "c. AD 55–65", location: "Antioch / Judea", purpose: "Jesus as the promised Messiah and King.", setting: "Bridges OT and NT.", geography: "Galilee, Judea, Jerusalem." },
-  { id: 41, name: "Mark", testament: "nt", chapters: 16, author: "John Mark", audience: "Roman believers", date: "c. AD 55–65", location: "Rome", purpose: "Jesus as the Suffering Servant.", setting: "Peter's preaching.", geography: "Galilee, Jerusalem." },
-  { id: 42, name: "Luke", testament: "nt", chapters: 24, author: "Luke", audience: "Theophilus & Gentiles", date: "c. AD 60–62", location: "Rome", purpose: "Orderly historical account of Jesus.", setting: "Mercy to all nations.", geography: "Nazareth, Jerusalem." },
-  { id: 43, name: "John", testament: "nt", chapters: 21, author: "Apostle John", audience: "All believers & seekers", date: "c. AD 85–95", location: "Ephesus", purpose: "That you may believe Jesus is the Christ, the Son of God.", setting: "Emphasizes Christ's deity.", geography: "Galilee, Bethany, Jerusalem." },
-  { id: 44, name: "Acts", testament: "nt", chapters: 28, author: "Luke", audience: "Theophilus & Church", date: "c. AD 62–64", location: "Rome", purpose: "Spread of the Gospel by the Holy Spirit.", setting: "Birth of the Church.", geography: "Jerusalem to Rome." },
-  { id: 45, name: "Romans", testament: "nt", chapters: 16, author: "Apostle Paul", audience: "Church in Rome", date: "c. AD 57", location: "Corinth", purpose: "Justification by faith alone.", setting: "Unifying Jew and Gentile.", geography: "Corinth to Rome." },
-  { id: 46, name: "1 Corinthians", testament: "nt", chapters: 16, author: "Apostle Paul", audience: "Corinth", date: "c. AD 55", location: "Ephesus", purpose: "Unity, holiness, gifts, and resurrection.", setting: "Greek port city church.", geography: "Corinth." },
-  { id: 47, name: "2 Corinthians", testament: "nt", chapters: 13, author: "Apostle Paul", audience: "Corinth", date: "c. AD 55–56", location: "Macedonia", purpose: "Strength in weakness.", setting: "Reconciliation.", geography: "Macedonia to Corinth." },
-  { id: 48, name: "Galatians", testament: "nt", chapters: 6, author: "Apostle Paul", audience: "Galatia", date: "c. AD 48–49", location: "Antioch", purpose: "Gospel of grace against legalism.", setting: "Defending freedom in Christ.", geography: "Galatia." },
-  { id: 49, name: "Ephesians", testament: "nt", chapters: 6, author: "Apostle Paul", audience: "Ephesus", date: "c. AD 60–62", location: "Rome (prison)", purpose: "Spiritual riches in Christ.", setting: "Prison epistle.", geography: "Ephesus." },
-  { id: 50, name: "Philippians", testament: "nt", chapters: 4, author: "Apostle Paul", audience: "Philippi", date: "c. AD 61", location: "Rome (prison)", purpose: "Humble joy in Christ.", setting: "Written in chains.", geography: "Philippi." },
-  { id: 51, name: "Colossians", testament: "nt", chapters: 4, author: "Apostle Paul", audience: "Colossae", date: "c. AD 60–62", location: "Rome (prison)", purpose: "Supremacy of Christ.", setting: "Prison epistle.", geography: "Colossae." },
-  { id: 52, name: "1 Thessalonians", testament: "nt", chapters: 5, author: "Apostle Paul", audience: "Thessalonica", date: "c. AD 51", location: "Corinth", purpose: "Encouragement and Christ's return.", setting: "Early letter.", geography: "Thessalonica." },
-  { id: 53, name: "2 Thessalonians", testament: "nt", chapters: 3, author: "Apostle Paul", audience: "Thessalonica", date: "c. AD 51–52", location: "Corinth", purpose: "Clarifying the Day of the Lord.", setting: "Follow-up letter.", geography: "Thessalonica." },
-  { id: 54, name: "1 Timothy", testament: "nt", chapters: 6, author: "Apostle Paul", audience: "Timothy", date: "c. AD 63–65", location: "Macedonia", purpose: "Sound doctrine and church order.", setting: "Pastoral epistle.", geography: "Ephesus." },
-  { id: 55, name: "2 Timothy", testament: "nt", chapters: 4, author: "Apostle Paul", audience: "Timothy", date: "c. AD 66–67", location: "Rome (prison)", purpose: "Preach the Word faithfully.", setting: "Paul's final letter.", geography: "Rome to Ephesus." },
-  { id: 56, name: "Titus", testament: "nt", chapters: 3, author: "Apostle Paul", audience: "Titus", date: "c. AD 63–65", location: "Corinth", purpose: "Elders and good works.", setting: "Pastoral letter.", geography: "Crete." },
-  { id: 57, name: "Philemon", testament: "nt", chapters: 1, author: "Apostle Paul", audience: "Philemon", date: "c. AD 60–62", location: "Rome (prison)", purpose: "Gospel reconciliation.", setting: "Personal letter.", geography: "Colossae." },
-  { id: 58, name: "Hebrews", testament: "nt", chapters: 13, author: "Apostolic circle", audience: "Jewish Christians", date: "c. AD 64–68", location: "Italy", purpose: "Christ's supremacy over the Old Covenant.", setting: "Before AD 70.", geography: "Rome / Palestine." },
-  { id: 59, name: "James", testament: "nt", chapters: 5, author: "James", audience: "Scattered believers", date: "c. AD 45–49", location: "Jerusalem", purpose: "Genuine faith produces obedience.", setting: "Earliest NT letter.", geography: "Jerusalem." },
-  { id: 60, name: "1 Peter", testament: "nt", chapters: 5, author: "Apostle Peter", audience: "Asia Minor", date: "c. AD 62–64", location: "Rome", purpose: "Living hope in suffering.", setting: "Eve of persecution.", geography: "Asia Minor." },
-  { id: 61, name: "2 Peter", testament: "nt", chapters: 3, author: "Apostle Peter", audience: "Asia Minor", date: "c. AD 65–67", location: "Rome", purpose: "Warning against false teachers.", setting: "Farewell letter.", geography: "Rome." },
-  { id: 62, name: "1 John", testament: "nt", chapters: 5, author: "Apostle John", audience: "Ephesus churches", date: "c. AD 85–95", location: "Ephesus", purpose: "Assurance of eternal life.", setting: "Refuting Gnosticism.", geography: "Ephesus." },
-  { id: 63, name: "2 John", testament: "nt", chapters: 1, author: "Apostle John", audience: "Elect lady", date: "c. AD 85–95", location: "Ephesus", purpose: "Walk in truth and love.", setting: "Warning against deceivers.", geography: "Asia Minor." },
-  { id: 64, name: "3 John", testament: "nt", chapters: 1, author: "Apostle John", audience: "Gaius", date: "c. AD 85–95", location: "Ephesus", purpose: "Hospitality for gospel workers.", setting: "Personal letter.", geography: "Asia Minor." },
-  { id: 65, name: "Jude", testament: "nt", chapters: 1, author: "Jude", audience: "All believers", date: "c. AD 65–70", location: "Judea", purpose: "Contend for the faith.", setting: "Warning against error.", geography: "Mediterranean." },
-  { id: 66, name: "Revelation", testament: "nt", chapters: 22, author: "Apostle John", audience: "7 churches of Asia", date: "c. AD 95", location: "Patmos", purpose: "Victory of the Lamb.", setting: "Exile under Domitian.", geography: "Patmos & Asia." },
+  { id: 1, name: "Genesis", testament: "ot", chapters: 50, author: "Moses", audience: "Israelites after the Exodus", date: "c. 1445–1405 BC", location: "Wilderness of Sinai", purpose: "To reveal God as Creator and trace His covenant promises.", setting: "Recorded as Israel prepared to enter the Promised Land." },
+  { id: 2, name: "Exodus", testament: "ot", chapters: 40, author: "Moses", audience: "Israelites", date: "c. 1445–1405 BC", location: "Sinai Peninsula", purpose: "God's redemption of Israel from slavery.", setting: "After 400 years in Egypt." },
+  { id: 19, name: "Psalms", testament: "ot", chapters: 150, author: "David, Asaph & others", audience: "God's people", date: "c. 1440–500 BC", location: "Jerusalem", purpose: "Inspired prayers and praises.", setting: "Tabernacle and Temple worship." },
+  { id: 20, name: "Proverbs", testament: "ot", chapters: 31, author: "Solomon & others", audience: "Seekers of wisdom", date: "c. 970–700 BC", location: "Jerusalem", purpose: "Practical wisdom in the fear of the Lord.", setting: "Royal court instruction." },
+  { id: 23, name: "Isaiah", testament: "ot", chapters: 66, author: "Isaiah", audience: "Judah & nations", date: "c. 740–680 BC", location: "Jerusalem", purpose: "Call to repentance and Messianic prophecy.", setting: "Assyrian threat." },
+  { id: 40, name: "Matthew", testament: "nt", chapters: 28, author: "Matthew", audience: "Jewish believers", date: "c. AD 55–65", location: "Antioch / Judea", purpose: "Jesus as the promised Messiah and King.", setting: "Bridges OT and NT." },
+  { id: 41, name: "Mark", testament: "nt", chapters: 16, author: "John Mark", audience: "Roman believers", date: "c. AD 55–65", location: "Rome", purpose: "Jesus as the Suffering Servant.", setting: "Peter's preaching." },
+  { id: 42, name: "Luke", testament: "nt", chapters: 24, author: "Luke", audience: "Theophilus & Gentiles", date: "c. AD 60–62", location: "Rome", purpose: "Orderly historical account of Jesus.", setting: "Mercy to all nations." },
+  { id: 43, name: "John", testament: "nt", chapters: 21, author: "Apostle John", audience: "All believers & seekers", date: "c. AD 85–95", location: "Ephesus", purpose: "That you may believe Jesus is the Christ, the Son of God.", setting: "Emphasizes Christ's deity." },
+  { id: 44, name: "Acts", testament: "nt", chapters: 28, author: "Luke", audience: "Theophilus & Church", date: "c. AD 62–64", location: "Rome", purpose: "Spread of the Gospel by the Holy Spirit.", setting: "Birth of the Church." },
+  { id: 45, name: "Romans", testament: "nt", chapters: 16, author: "Apostle Paul", audience: "Church in Rome", date: "c. AD 57", location: "Corinth", purpose: "Justification by faith alone.", setting: "Unifying Jew and Gentile." },
+  { id: 66, name: "Revelation", testament: "nt", chapters: 22, author: "Apostle John", audience: "7 churches of Asia", date: "c. AD 95", location: "Patmos", purpose: "Victory of the Lamb.", setting: "Exile under Domitian." },
 ];
 
 const INITIAL_CHURCHES = [
@@ -126,23 +57,284 @@ const INITIAL_CHURCHES = [
     name: "Grace Fellowship Assembly",
     city: "Pune",
     address: "Sector 29, Ravet, Pimpri-Chinchwad",
-    pastor: "Pastor Stephen Thomas",
     pastorMessage: "Stand firm on Scripture alone. Let the Word of Christ dwell in you richly in all wisdom.",
-    timing: "Sunday 9:30 AM",
-    phone: "+91 98230 11223",
-    email: "info@gracefellowshippune.org",
-    members: "140",
-    description: "Christ-centered fellowship focused on verse-by-verse teaching of the Word of God.",
-    liveNow: { title: "Sunday Worship Live", host: "Grace Fellowship Assembly", time: "Live Now · 9:30 AM", attendees: 48, max: 100 },
-    upcomingEvents: [
-      { id: "e1", title: "Midweek Prayer & Bible Study", time: "Wednesday · 7:00 PM" },
-      { id: "e2", title: "Youth Fellowship", time: "Saturday · 5:30 PM" },
-    ],
   },
   {
     id: "c2",
     name: "Calvary Reformed Baptist Church",
     city: "Mumbai",
     address: "Bandra West, Near Hill Road",
-    pastor: "Pastor Daniel Nair",
-    pastorMes
+    pastorMessage: "Grace is not just pardon for sin—it is power for a transformed life.",
+  },
+];
+
+function getStudyDetails(book, ch, v) {
+  return {
+    stephenNote: `1. Background & Context:\n${book.name} ${ch}:${v} was written by ${book.author} to ${book.audience} (${book.date}, from ${book.location}).\n\n2. What the Verse Is Saying:\nIn its plain, literal sense, this verse reveals God's sovereign grace, holiness, and redemptive purpose centered on Jesus Christ.\n\n3. Cross-References:\n• 2 Timothy 3:16–17\n• Acts 17:11\n• John 5:39`,
+  };
+}
+
+function buildAskResponse(question) {
+  const q = question.trim();
+  return {
+    question: q,
+    biblicalAnswer: `Every spiritual question like "${q}" must be examined through the whole counsel of God's Word (2 Timothy 3:16–17; Acts 17:11).`,
+    stephenNote: `1. Background & Context:\nTo answer "${q}" faithfully, we begin with historical and literary context.\n\n2. Cross-References:\n• Acts 17:11\n• 2 Timothy 2:15\n• Ephesians 2:8–9`,
+  };
+}
+
+function getVerses(bookId, ch) {
+  const book = BOOKS.find((b) => b.id === bookId) ?? BOOKS[0];
+  if (bookId === 43 && ch === 3) {
+    return [
+      { verse: 16, text: "God showed His great love for the world by giving His only Son, so that everyone who trusts in Him will have everlasting life." },
+      { verse: 17, text: "He did not send His Son to condemn the world, but to rescue the world through Him." },
+      { verse: 18, text: "Whoever believes in Him is not condemned, while unbelief keeps a person under judgment." },
+    ];
+  }
+  return [
+    { verse: 1, text: `Study opening for ${book.name} chapter ${ch}. Tap this verse to inspect Background and Stephen's Note.` },
+    { verse: 2, text: `Written to ${book.audience} (${book.date}) from ${book.location}.` },
+    { verse: 3, text: `Core Purpose: ${book.purpose}` },
+  ];
+}
+
+export default function App() {
+  const [tab, setTab] = useState("read");
+  const [lang, setLang] = useState("en");
+  const [night, setNight] = useState(false);
+  const [bookId, setBookId] = useState(43);
+  const [ch, setCh] = useState(3);
+  const [selectedV, setSelectedV] = useState(16);
+  const [view, setView] = useState("read");
+  const [side, setSide] = useState("nt");
+  const [langMenu, setLangMenu] = useState(false);
+
+  const [bookmarks, setBookmarks] = useState([]);
+  const [notes, setNotes] = useState({});
+  const [chapterVerses, setChapterVerses] = useState([]);
+  const [loadingVerses, setLoadingVerses] = useState(false);
+  const [verseError, setVerseError] = useState("");
+
+  const [speaking, setSpeaking] = useState(false);
+  const [copied, setCopied] = useState(false);
+  const [studyOpen, setStudyOpen] = useState(false);
+  const [noteOpen, setNoteOpen] = useState(false);
+  const [noteText, setNoteText] = useState("");
+  const [noteSaved, setNoteSaved] = useState(false);
+
+  const [askInput, setAskInput] = useState("");
+  const [askHistory, setAskHistory] = useState([]);
+  const meetings = [
+    { id: "m1", title: "Sunday Worship Live", host: "Grace Fellowship Assembly", time: "Today · 9:30 AM" },
+    { id: "m2", title: "Evening Bible Study", host: "Calvary Church", time: "Today · 7:00 PM" },
+  ];
+
+  const currentLang = LANGS.find((l) => l.id === lang) ?? LANGS[0];
+  const book = BOOKS.find((b) => b.id === bookId) ?? BOOKS[0];
+  const verses = chapterVerses.length > 0 ? chapterVerses : getVerses(bookId, ch);
+  const activeVerse = verses.find((v) => v.verse === selectedV) ?? verses[0];
+  const verseKey = `${lang}:${bookId}:${ch}:${activeVerse?.verse ?? 1}`;
+  const isBookmarked = bookmarks.some((b) => b.id === verseKey);
+  const study = getStudyDetails(book, ch, activeVerse?.verse ?? 1);
+
+  useEffect(() => {
+    let cancelled = false;
+    async function loadChapter() {
+      setLoadingVerses(true);
+      setVerseError("");
+      try {
+        const refQuery = encodeURIComponent(`${book.name} ${ch}`);
+        const res = await fetch(`https://bible-api.com/${refQuery}?translation=kjv`);
+        if (!res.ok) throw new Error("Unable to load chapter");
+        const data = await res.json();
+        if (!cancelled && Array.isArray(data.verses) && data.verses.length > 0) {
+          setChapterVerses(data.verses.map((item) => ({ verse: item.verse, text: (item.text || "").trim() })));
+        } else if (!cancelled) {
+          setChapterVerses(getVerses(book.id, ch));
+        }
+      } catch {
+        if (!cancelled) {
+          setVerseError("Offline mode — showing study summary.");
+          setChapterVerses(getVerses(book.id, ch));
+        }
+      } finally {
+        if (!cancelled) setLoadingVerses(false);
+      }
+    }
+    void loadChapter();
+    return () => { cancelled = true; };
+  }, [book.id, book.name, ch]);
+
+  useEffect(() => {
+    setNoteText(notes[verseKey] ?? "");
+    setNoteSaved(false);
+  }, [verseKey, notes]);
+
+  function handleSpeak() {
+    if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
+    if (speaking) {
+      window.speechSynthesis.cancel();
+      setSpeaking(false);
+      return;
+    }
+    const u = new SpeechSynthesisUtterance(`${book.name} chapter ${ch}. ` + verses.map((v) => v.text).join(" "));
+    u.lang = currentLang.speech;
+    u.onend = () => setSpeaking(false);
+    setSpeaking(true);
+    window.speechSynthesis.speak(u);
+  }
+
+  function handleBookmark() {
+    const item = { id: verseKey, lang, bookId, bookName: book.name, ch, v: activeVerse.verse, text: activeVerse.text };
+    if (isBookmarked) {
+      setBookmarks((prev) => prev.filter((b) => b.id !== verseKey));
+    } else {
+      setBookmarks((prev) => [item, ...prev]);
+    }
+  }
+
+  function handleSaveNote() {
+    setNotes((prev) => ({ ...prev, [verseKey]: noteText.trim() }));
+    setNoteSaved(true);
+    setTimeout(() => { setNoteSaved(false); setNoteOpen(false); }, 800);
+  }
+
+  function handleShare() {
+    const text = `${book.name} ${ch}:${activeVerse.verse}\n${activeVerse.text}`;
+    navigator.clipboard?.writeText(text);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 1800);
+  }
+
+  const bg = night ? "bg-slate-950 text-slate-100" : "bg-stone-50 text-stone-900";
+  const surface = night ? "bg-slate-900 border-slate-800" : "bg-white border-stone-200";
+  const muted = night ? "text-slate-400" : "text-stone-500";
+
+  return (
+    <div className={`mx-auto flex h-screen max-w-md flex-col overflow-hidden border-x ${bg} ${night ? "border-slate-800" : "border-stone-200"} shadow-xl`}>
+      <header className={`relative flex items-center justify-between border-b px-3 py-2.5 ${surface}`}>
+        <div>
+          <h1 className="font-serif text-lg font-semibold leading-tight">The Word</h1>
+          <p className="flex items-center gap-1 text-[10px] text-amber-600"><Cloud className="size-3" /> Ready</p>
+        </div>
+        <div className="flex items-center gap-1.5">
+          <button type="button" onClick={() => setLangMenu((v) => !v)} className={`rounded-full border px-2.5 py-1.5 text-xs ${surface}`}>{currentLang.id.toUpperCase()}</button>
+          <button type="button" onClick={() => setNight((n) => !n)} className={`rounded-full border px-2.5 py-1.5 text-xs ${surface}`}>{night ? "Day" : "Night"}</button>
+        </div>
+        {langMenu && (
+          <div className={`absolute right-3 top-12 z-30 w-36 overflow-hidden rounded-xl border shadow-lg ${surface}`}>
+            {LANGS.map((l) => (
+              <button key={l.id} type="button" onClick={() => { setLang(l.id); setLangMenu(false); }} className={`block w-full px-3 py-2 text-left text-xs ${l.id === lang ? "bg-amber-500/15 font-medium" : ""}`}>{l.label}</button>
+            ))}
+          </div>
+        )}
+      </header>
+
+      <main className="min-h-0 flex-1 overflow-y-auto px-3 py-3">
+        {tab === "read" && (
+          <div className="space-y-3">
+            <div className="flex gap-1.5">
+              <button type="button" onClick={() => { setSide("ot"); setView("books"); }} className={`flex-1 rounded-full border py-1.5 text-xs font-medium ${book.testament === "ot" ? "border-amber-500 bg-amber-500/15" : surface}`}>Old Testament</button>
+              <button type="button" onClick={() => { setSide("nt"); setView("books"); }} className={`flex-1 rounded-full border py-1.5 text-xs font-medium ${book.testament === "nt" ? "border-amber-500 bg-amber-500/15" : surface}`}>New Testament</button>
+            </div>
+
+            <div className="flex items-center justify-between">
+              <button type="button" onClick={() => setView("chapters")} className="font-serif text-lg font-semibold hover:text-amber-600">{book.name} {ch}:{selectedV}</button>
+              <div className="flex gap-1">
+                <button type="button" onClick={handleSpeak} className={`rounded-full border px-2.5 py-1 text-xs ${surface}`}>{speaking ? <VolumeX className="size-3.5" /> : <Volume2 className="size-3.5" />}</button>
+                <button type="button" onClick={() => ch > 1 && setCh(ch - 1)} className={`rounded-full border p-1.5 ${surface}`}><ChevronLeft className="size-4" /></button>
+                <button type="button" onClick={() => ch < book.chapters && setCh(ch + 1)} className={`rounded-full border p-1.5 ${surface}`}><ChevronRight className="size-4" /></button>
+              </div>
+            </div>
+
+            {view === "books" ? (
+              <div className="grid grid-cols-2 gap-1.5">
+                {BOOKS.filter((b) => b.testament === side).map((b) => (
+                  <button key={b.id} type="button" onClick={() => { setBookId(b.id); setCh(1); setSelectedV(1); setView("chapters"); }} className={`flex items-center justify-between rounded-xl border px-3 py-2 text-xs ${b.id === bookId ? "border-amber-500 bg-amber-500/10 font-semibold" : surface}`}>
+                    <span className="truncate">{b.name}</span><span className={muted}>{b.chapters}</span>
+                  </button>
+                ))}
+              </div>
+            ) : view === "chapters" ? (
+              <div className="grid grid-cols-6 gap-1.5">
+                {Array.from({ length: book.chapters }, (_, i) => i + 1).map((c) => (
+                  <button key={c} type="button" onClick={() => { setCh(c); setSelectedV(1); setView("read"); }} className={`rounded-lg border py-2 text-xs ${c === ch ? "border-amber-500 bg-amber-500/20 font-semibold" : surface}`}>{c}</button>
+                ))}
+              </div>
+            ) : (
+              <div className="space-y-2">
+                {loadingVerses && <div className={`rounded-xl border p-4 text-center text-xs ${surface} ${muted}`}>Loading {book.name} {ch}...</div>}
+                {verseError && <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-2 text-[11px] text-amber-700">{verseError}</div>}
+                {verses.map((v) => (
+                  <div key={v.verse} onClick={() => { setSelectedV(v.verse); setStudyOpen(true); }} className={`cursor-pointer rounded-xl border p-3 transition ${selectedV === v.verse ? "border-amber-500 bg-amber-500/15" : surface}`}>
+                    <span className="mr-1.5 text-xs font-bold text-amber-600">{v.verse}</span>
+                    <span className="font-serif text-sm leading-relaxed">{v.text}</span>
+                  </div>
+                ))}
+                <div className="flex gap-1.5 pt-2">
+                  <button type="button" onClick={handleBookmark} className={`flex flex-1 items-center justify-center gap-1 rounded-full border py-2 text-xs font-medium ${isBookmarked ? "border-amber-500 bg-amber-500/15" : surface}`}><Bookmark className="size-3.5" /> {isBookmarked ? "Saved" : "Bookmark"}</button>
+                  <button type="button" onClick={handleShare} className={`flex flex-1 items-center justify-center gap-1 rounded-full border py-2 text-xs font-medium ${surface}`}><Share2 className="size-3.5" /> {copied ? "Copied" : "Share"}</button>
+                  <button type="button" onClick={() => setNoteOpen((n) => !n)} className={`flex flex-1 items-center justify-center gap-1 rounded-full border py-2 text-xs font-medium ${surface}`}><StickyNote className="size-3.5" /> Note</button>
+                </div>
+              </div>
+            )}
+
+            {studyOpen && activeVerse && (
+              <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/50 p-2 sm:items-center">
+                <div className={`max-h-[82vh] w-full max-w-md space-y-2.5 overflow-y-auto rounded-2xl border p-4 text-xs shadow-2xl ${surface}`}>
+                  <div className="flex items-center justify-between border-b pb-2">
+                    <p className="font-serif text-base font-semibold text-amber-600">{book.name} {ch}:{activeVerse.verse}</p>
+                    <button type="button" onClick={() => setStudyOpen(false)}><X className="size-4" /></button>
+                  </div>
+                  <div className="rounded-xl bg-amber-500/10 p-3 leading-relaxed">
+                    <p className="font-semibold text-amber-700">Stephen&apos;s Biblical Note</p>
+                    <p className="mt-1 whitespace-pre-line">{study.stephenNote}</p>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {noteOpen && (
+              <div className={`rounded-2xl border p-3 ${surface}`}>
+                <textarea value={noteText} onChange={(e) => setNoteText(e.target.value)} rows={3} placeholder="Write your reflection..." className={`w-full rounded-xl border p-2 text-xs outline-none ${surface}`} />
+                <div className="mt-2 flex justify-end gap-2">
+                  <button type="button" onClick={() => setNoteOpen(false)} className={`rounded-full border px-3 py-1 text-xs ${surface}`}>Cancel</button>
+                  <button type="button" onClick={handleSaveNote} className="rounded-full bg-amber-600 px-3 py-1 text-xs font-medium text-white">{noteSaved ? "Saved" : "Save Note"}</button>
+                </div>
+              </div>
+            )}
+          </div>
+        )}
+
+        {tab === "ask" && (
+          <div className="space-y-3">
+            <form onSubmit={(e) => { e.preventDefault(); if (!askInput.trim()) return; setAskHistory((prev) => [buildAskResponse(askInput), ...prev]); setAskInput(""); }} className="flex gap-1.5">
+              <input value={askInput} onChange={(e) => setAskInput(e.target.value)} placeholder="Ask any biblical question..." className={`flex-1 rounded-full border px-3 py-2 text-xs outline-none ${surface}`} />
+              <button type="submit" className="rounded-full bg-amber-600 px-3.5 text-white"><Send className="size-4" /></button>
+            </form>
+            {askHistory.map((item, idx) => (
+              <div key={idx} className={`space-y-2 rounded-2xl border p-3 text-xs ${surface}`}>
+                <p className="font-semibold text-amber-600">Q: {item.question}</p>
+                <p>{item.biblicalAnswer}</p>
+                <div className="rounded-xl bg-amber-500/10 p-2.5 whitespace-pre-line">{item.stephenNote}</div>
+              </div>
+            ))}
+          </div>
+        )}
+
+        {tab === "live" && (
+          <div className="space-y-2">
+            {meetings.map((m) => (
+              <div key={m.id} className={`flex items-center justify-between rounded-2xl border p-3 text-xs ${surface}`}>
+                <div>
+                  <p className="font-semibold">{m.title}</p>
+                  <p className={`text-[10px] ${muted}`}>{m.host} · {m.time}</p>
+                </div>
+                <span className="rounded-full bg-amber-600 px-3 py-1.5 text-[11px] font-medium text-white">Live</span>
+              </div>
+            ))}
+          </div>
+        )}
+
+        {tab === "church" &
