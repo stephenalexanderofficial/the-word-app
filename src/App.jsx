@@ -172,9 +172,7 @@ const JESUS_RED_LETTERS = new Set([
 
 function isJesusWords(bookId, ch, verse, text) {
   if (bookId < 40 || bookId > 43) return false;
-     if (JESUS_RED_LETTERS.has(bookId + ":" + ch + ":" + verse)) return true;
-   
-
+   if (JESUS_RED_LETTERS.has(bookId + ":" + ch + ":" + verse)) return true;
   if (/verily|i am the|i say unto you|follow me|repent/i.test(text || "")) return true;
   return false;
 }
