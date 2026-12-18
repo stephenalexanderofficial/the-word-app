@@ -415,7 +415,7 @@ function buildAskResponse(question, langLabel, sermonCounter) {
     const t4 = Math.max(1, mins - (t1 + t2 + t3));
     return {
       isSermon: true,
-      badge: `Stephen's View — New ${mins}-Min Message #${sermonCounter + 1} Prepared For You`,
+      badge: "Stephen's View — New " + mins + "-Min Message #" + (sermonCounter + 1) + " Prepared For You",
       question: q,
       lens,
       bibleView: `Fresh ${mins}-Minute Biblical Message (${langLabel})\nTopic: "${q}"\nStyle: ${lens}\n\n• Introduction (${t1} min): Confront the heart honestly with the holiness of God and our need for Scripture alone (2 Timothy 4:2).\n• Point 1 — The Biblical Truth (${t2} min): Expound the primary text in its historical context with cross-references (${relatedVerses[0].ref}).\n• Point 2 — The Cross & Transformation (${t3} min): Show how Christ fulfills the text and calls believers to genuine repentance and obedience (${relatedVerses[1]?.ref || "Romans 5:8"}).\n• Application & Prayer (${t4} min): Do not preach to please men (Galatians 1:10); call listeners to examine themselves (2 Corinthians 13:5) and surrender to Christ.`,
