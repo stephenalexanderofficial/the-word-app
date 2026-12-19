@@ -80,95 +80,167 @@ const BIBLE_BOOKS = [
   { id: 66, name: "Revelation", test: "NT", ch: 22 },
 ];
 
+const TOPIC_INDEX = [
+  {
+    keys: ["prem", "love", "pyar", "parmeshwar prem", "god loves", "प्रेम", "प्यार"],
+    title: "God's Love (Parmeshwar ka Prem)",
+    refs: [
+      { book: "John", ch: 3, v: 16, note: "God gave His only begotten Son out of love for the world." },
+      { book: "1 John", ch: 4, v: 8, note: "God is love." },
+      { book: "Romans", ch: 5, v: 8, note: "God demonstrates His love toward us in Christ." },
+      { book: "Ephesians", ch: 2, v: 4, note: "God is rich in mercy because of His great love." },
+      { book: "Jeremiah", ch: 31, v: 3, note: "Loved with an everlasting love." },
+      { book: "Romans", ch: 8, v: 38, note: "Nothing can separate us from the love of God." },
+    ],
+  },
+  {
+    keys: ["faith", "vishwas", "trust", "believe", "विश्वास"],
+    title: "Faith & Trust (Vishwas)",
+    refs: [
+      { book: "Hebrews", ch: 11, v: 1, note: "Definition of biblical faith." },
+      { book: "Ephesians", ch: 2, v: 8, note: "Saved by grace through faith." },
+      { book: "Romans", ch: 10, v: 17, note: "Faith comes by hearing the Word of Christ." },
+      { book: "Proverbs", ch: 3, v: 5, note: "Trust in the Lord with all your heart." },
+    ],
+  },
+  {
+    keys: ["grace", "anugrah", "daya", "mercy", "कृपा", "अनुग्रह"],
+    title: "Grace & Mercy (Anugrah)",
+    refs: [
+      { book: "Ephesians", ch: 2, v: 8, note: "By grace you have been saved." },
+      { book: "2 Corinthians", ch: 12, v: 9, note: "My grace is sufficient for you." },
+      { book: "Romans", ch: 3, v: 24, note: "Justified freely by His grace." },
+    ],
+  },
+  {
+    keys: ["prayer", "prarthana", "pray", "प्रार्थना"],
+    title: "Prayer (Prarthana)",
+    refs: [
+      { book: "Philippians", ch: 4, v: 6, note: "In everything by prayer present your requests." },
+      { book: "Matthew", ch: 7, v: 7, note: "Ask, seek, and knock." },
+      { book: "1 Thessalonians", ch: 5, v: 17, note: "Pray without ceasing." },
+    ],
+  },
+  {
+    keys: ["peace", "shanti", "fear", "dar", "chinta", "शांति", "डर"],
+    title: "Peace & Courage (Shanti)",
+    refs: [
+      { book: "John", ch: 14, v: 27, note: "Peace I leave with you." },
+      { book: "Isaiah", ch: 41, v: 10, note: "Fear not, for I am with you." },
+      { book: "Psalms", ch: 23, v: 4, note: "I will fear no evil, for You are with me." },
+    ],
+  },
+  {
+    keys: ["salvation", "udhar", "mukti", "save", "उद्धार"],
+    title: "Salvation (Uddhar)",
+    refs: [
+      { book: "Acts", ch: 4, v: 12, note: "Salvation is found in no one else." },
+      { book: "John", ch: 14, v: 6, note: "The way, the truth, and the life." },
+      { book: "Romans", ch: 10, v: 9, note: "Confess and believe to be saved." },
+    ],
+  },
+  {
+    keys: ["forgiveness", "kshama", "maaf", "sin", "paap", "क्षमा", "पाप"],
+    title: "Forgiveness & Repentance (Kshama)",
+    refs: [
+      { book: "1 John", ch: 1, v: 9, note: "He is faithful and just to forgive our sins." },
+      { book: "Ephesians", ch: 1, v: 7, note: "Redemption through His blood, forgiveness of sins." },
+      { book: "Psalms", ch: 103, v: 12, note: "As far as the east is from the west." },
+    ],
+  },
+];
+
+const DEFAULT_CHURCHES = [
+  {
+    id: 101,
+    name: "Grace Reformed Fellowship",
+    city: "Pune",
+    leaderRole: "Pastor",
+    leaderPhone: "Verified Local",
+    deaconPhone: "Verified Local",
+    gmail: "contact@gracereformed.example",
+    timing: "Sun 10:00 AM",
+  },
+  {
+    id: 102,
+    name: "New Covenant Bible Church",
+    city: "Pimpri-Chinchwad",
+    leaderRole: "Elder",
+    leaderPhone: "Verified Local",
+    deaconPhone: "Verified Local",
+    gmail: "fellowship@newcovenant.example",
+    timing: "Sun 9:30 AM",
+  },
+];
+
+const DEFAULT_LEADERS = [
+  {
+    id: 201,
+    name: "Fellowship Study Desk",
+    role: "Pastor",
+    churchName: "Grace Reformed Fellowship",
+    city: "Pune",
+    phone: "Verified",
+    deaconPhone: "Verified",
+    gmail: "study@gracereformed.example",
+    message: "Hold fast to the plain, literal meaning of Scripture and walk humbly with Christ daily.",
+    date: "Dec 2026",
+  },
+  {
+    id: 202,
+    name: "Gospel Outreach Team",
+    role: "Evangelist",
+    churchName: "New Covenant Bible Church",
+    city: "Pimpri-Chinchwad",
+    phone: "Verified",
+    deaconPhone: "Verified",
+    gmail: "outreach@newcovenant.example",
+    message: "God's love is revealed most clearly at the cross—share the Good News with grace and truth.",
+    date: "Dec 2026",
+  },
+];
+
 const getBookBackground = (book) => {
   const map = {
     Genesis: {
-      author: "Moses (traditionally attributed)",
-      purpose: "To record God's creation of the universe, the fall of mankind, and His covenant beginnings with Israel.",
-      date: "c. 1445–1405 BC",
-      circumstance: "Israel's wilderness journey after deliverance from Egypt.",
-      audience: "The nation of Israel entering the Promised Land.",
-    },
-    Exodus: {
       author: "Moses",
-      purpose: "To show how God redeemed Israel from slavery and established His covenant at Sinai.",
+      purpose: "To record creation, the fall, and God's covenant beginnings.",
       date: "c. 1445–1405 BC",
-      circumstance: "During Israel's encampment at Mount Sinai and journey through the wilderness.",
-      audience: "The redeemed tribes of Israel.",
-    },
-    Psalms: {
-      author: "David, Asaph, Sons of Korah, Solomon, Moses, and others",
-      purpose: "To provide inspired songs of worship, lament, thanksgiving, and Messianic prophecy.",
-      date: "c. 1410–430 BC",
-      circumstance: "Across Israel's history—battles, exile, temple worship, and personal trials.",
-      audience: "The covenant community of Israel and all generations of believers.",
-    },
-    Matthew: {
-      author: "Matthew (Levi), the Apostle",
-      purpose: "To prove that Jesus is the promised Messiah and King of Israel fulfilling OT prophecies.",
-      date: "c. AD 50–65",
-      circumstance: "Early spread of the Gospel amid Jewish religious opposition.",
-      audience: "Primarily Jewish believers and seekers familiar with the Old Testament.",
-    },
-    Mark: {
-      author: "John Mark (associated with Peter)",
-      purpose: "To present Jesus as the suffering Servant and Son of God who came to give His life as a ransom.",
-      date: "c. AD 55–65",
-      circumstance: "Mounting persecution of Christians under the Roman Empire.",
-      audience: "Roman and Gentile believers.",
-    },
-    Luke: {
-      author: "Luke, the physician and companion of Paul",
-      purpose: "To provide an orderly, historically accurate account of Jesus' life, ministry, death, and resurrection.",
-      date: "c. AD 60–62",
-      circumstance: "Written while the Gospel was spreading rapidly across the Gentile world.",
-      audience: "Theophilus and Gentile believers seeking certainty about the faith.",
+      circumstance: "Israel's wilderness journey after leaving Egypt.",
+      audience: "The nation of Israel.",
     },
     John: {
-      author: "John, the Apostle",
-      purpose: "To demonstrate through signs and discourses that Jesus is the Christ, the Son of God, so readers may believe and have eternal life.",
+      author: "Apostle John",
+      purpose: "To show Jesus is the Christ, the Son of God, so readers believe and have life.",
       date: "c. AD 85–95",
-      circumstance: "Late first-century church facing early false teachings about Christ's nature.",
-      audience: "All believers and seekers across the Roman world.",
-    },
-    Acts: {
-      author: "Luke",
-      purpose: "To record the birth and expansion of the Church by the power of the Holy Spirit from Jerusalem to Rome.",
-      date: "c. AD 62–64",
-      circumstance: "Apostle Paul's first Roman imprisonment.",
-      audience: "Theophilus and early Christian congregations.",
+      circumstance: "Late first-century church facing false teachings.",
+      audience: "All believers and seekers.",
     },
     Romans: {
       author: "Apostle Paul",
-      purpose: "To systematically present the Gospel of justification by faith alone and its transformative power.",
+      purpose: "To explain justification by faith alone clearly.",
       date: "c. AD 57",
-      circumstance: "Written from Corinth before Paul's planned visit to Rome.",
-      audience: "Jewish and Gentile Christians in the church at Rome.",
+      circumstance: "Written from Corinth before visiting Rome.",
+      audience: "Jewish and Gentile believers in Rome.",
     },
-    Revelation: {
-      author: "John, the Apostle",
-      purpose: "To reveal the ultimate victory of Christ, call churches to perseverance, and unveil God's final judgment and new creation.",
-      date: "c. AD 95",
-      circumstance: "John's exile on the island of Patmos during Roman persecution.",
-      audience: "The seven churches of Asia Minor and the universal Church.",
+    Psalms: {
+      author: "David, Asaph, Sons of Korah, Moses, Solomon",
+      purpose: "Songs of worship, lament, thanksgiving, and Messianic hope.",
+      date: "c. 1410–430 BC",
+      circumstance: "Across Israel's history of trials and worship.",
+      audience: "The covenant community.",
     },
   };
-
   if (map[book.name]) return map[book.name];
-
   const isOT = book.test === "OT";
   return {
-    author: isOT ? "Inspired Hebrew prophet / scribe of Israel" : "Apostle or close apostolic associate",
+    author: isOT ? "Inspired Hebrew prophet / scribe" : "Apostle or close apostolic associate",
     purpose: isOT
-      ? "To reveal God's holiness, covenant faithfulness, and redemptive plan pointing to the coming Messiah."
-      : "To strengthen believers in sound doctrine, godly conduct, and faithful witness to Jesus Christ.",
+      ? "To reveal God's holiness, covenant faithfulness, and plan leading to the Messiah."
+      : "To strengthen believers in sound doctrine, holiness, and witness to Christ.",
     date: isOT ? "Old Testament era (c. 1445–430 BC)" : "First century AD (c. AD 45–95)",
-    circumstance: isOT
-      ? "Written during Israel's covenant history, kingdom era, or exile/restoration."
-      : "Written amid the expansion of the early Church and doctrinal/practical challenges.",
-    audience: isOT
-      ? "The covenant people of Israel and future generations."
-      : "Early Christian churches and believers in Jesus Christ.",
+    circumstance: isOT ? "Israel's covenant history or exile/restoration." : "Expansion and challenges of the early Church.",
+    audience: isOT ? "The people of Israel." : "Early Christian congregations.",
   };
 };
 
@@ -177,7 +249,8 @@ export default function App() {
   const [lang, setLang] = useState("en");
   const [showAnnouncement, setShowAnnouncement] = useState(true);
   const [selectedBook, setSelectedBook] = useState(BIBLE_BOOKS[42]);
-  const [chapter, setChapter] = useState(3);
+  const [chapter, setChapter] = useState(5);
+  const [targetVerse, setTargetVerse] = useState(null);
   const [verses, setVerses] = useState([]);
   const [loadingVerses, setLoadingVerses] = useState(false);
   const [verseError, setVerseError] = useState("");
@@ -186,6 +259,7 @@ export default function App() {
   const [redLetter, setRedLetter] = useState(true);
   const [searchQuery, setSearchQuery] = useState("");
   const [voiceFeedback, setVoiceFeedback] = useState("");
+  const [topicResults, setTopicResults] = useState(null);
   const [cityQuery, setCityQuery] = useState("Pune");
   const [lens, setLens] = useState("Reformed Baptist");
   const [sermonMins, setSermonMins] = useState(20);
@@ -202,21 +276,35 @@ export default function App() {
   const [bookmarks, setBookmarks] = useState([]);
   const [fixedVerse, setFixedVerse] = useState(null);
 
-  // Church & Leaders Profiles States
+  // Church & Leaders States
   const [churchSubTab, setChurchSubTab] = useState("churches");
-  const [churchesList, setChurchesList] = useState([]);
+  const [showChurchForm, setShowChurchForm] = useState(false);
+  const [showLeaderForm, setShowLeaderForm] = useState(false);
+  const [churchesList, setChurchesList] = useState(DEFAULT_CHURCHES);
+  const [leadersList, setLeadersList] = useState(DEFAULT_LEADERS);
+  const [formError, setFormError] = useState("");
+
+  // Church Form Fields
   const [churchName, setChurchName] = useState("");
   const [churchCity, setChurchCity] = useState("");
+  const [churchLeaderRole, setChurchLeaderRole] = useState("Pastor");
+  const [churchLeaderPhone, setChurchLeaderPhone] = useState("");
+  const [churchDeaconPhone, setChurchDeaconPhone] = useState("");
+  const [churchGmail, setChurchGmail] = useState("");
   const [churchTiming, setChurchTiming] = useState("");
-  const [churchContact, setChurchContact] = useState("");
 
-  const [leadersList, setLeadersList] = useState([]);
+  // Leader Form Fields
   const [leaderName, setLeaderName] = useState("");
   const [leaderRole, setLeaderRole] = useState("Pastor");
+  const [leaderChurchName, setLeaderChurchName] = useState("");
   const [leaderCity, setLeaderCity] = useState("");
+  const [leaderPhone, setLeaderPhone] = useState("");
+  const [leaderDeaconPhone, setLeaderDeaconPhone] = useState("");
+  const [leaderGmail, setLeaderGmail] = useState("");
   const [leaderMessage, setLeaderMessage] = useState("");
 
   const autoPlayedRef = useRef(false);
+  const verseRefs = useRef({});
 
   useEffect(() => {
     try {
@@ -248,7 +336,7 @@ export default function App() {
     if (typeof window !== "undefined" && "speechSynthesis" in window) {
       stopAudio();
       const text =
-        "Announcement. Welcome to The Word, made by Stephen Alexander. This Bible study app provides a literal translation closely aligned with the original Hebrew and Greek manuscripts across 66 books and 8 languages. Your privacy is strictly protected: we do not collect, track, or share your personal data. All notes, bookmarks, and profiles stay strictly on your device. For support, contact WhatsApp at plus nine one, nine five eight nine four nine zero nine six one.";
+        "Announcement. Welcome to The Word, made by Stephen Alexander. This Bible study app focuses on a literal translation closely aligned with the original Hebrew and Greek manuscripts across 66 books and 8 languages. Your privacy is strictly protected: we do not collect, track, or share your personal data. All notes, bookmarks, and profiles stay strictly on your device. For support, contact WhatsApp at plus nine one, nine five eight nine four nine zero nine six one.";
       const msg = new SpeechSynthesisUtterance(text);
       msg.lang = "en-US";
       msg.rate = 0.95;
@@ -260,27 +348,21 @@ export default function App() {
 
   useEffect(() => {
     if (!showAnnouncement) return;
-
     const timer = setTimeout(() => {
       if (!autoPlayedRef.current) {
         autoPlayedRef.current = true;
         speakAnnouncement();
       }
     }, 600);
-
     const handleFirstInteraction = () => {
       if (showAnnouncement && typeof window !== "undefined" && "speechSynthesis" in window) {
-        if (!window.speechSynthesis.speaking) {
-          speakAnnouncement();
-        }
+        if (!window.speechSynthesis.speaking) speakAnnouncement();
       }
       window.removeEventListener("touchstart", handleFirstInteraction);
       window.removeEventListener("click", handleFirstInteraction);
     };
-
     window.addEventListener("touchstart", handleFirstInteraction, { once: true });
     window.addEventListener("click", handleFirstInteraction, { once: true });
-
     return () => {
       clearTimeout(timer);
       window.removeEventListener("touchstart", handleFirstInteraction);
@@ -296,11 +378,9 @@ export default function App() {
       try {
         const ref = encodeURIComponent(selectedBook.name + " " + chapter);
         const res = await fetch("https://bible-api.com/" + ref);
-        if (!res.ok) throw new Error("Failed to load chapter");
+        if (!res.ok) throw new Error("Failed");
         const data = await res.json();
-        if (active) {
-          setVerses(data.verses || []);
-        }
+        if (active) setVerses(data.verses || []);
       } catch (err) {
         if (active) {
           setVerseError("Please check your internet connection and try again.");
@@ -315,6 +395,18 @@ export default function App() {
       active = false;
     };
   }, [selectedBook, chapter]);
+
+  // Auto-scroll to exact verse when loaded
+  useEffect(() => {
+    if (!loadingVerses && targetVerse && verseRefs.current[targetVerse]) {
+      setTimeout(() => {
+        verseRefs.current[targetVerse]?.scrollIntoView({
+          behavior: "smooth",
+          block: "center",
+        });
+      }, 250);
+    }
+  }, [loadingVerses, verses, targetVerse]);
 
   const speakChapter = () => {
     if (verses.length === 0) return;
@@ -338,6 +430,94 @@ export default function App() {
       setIsSpeaking(true);
       window.speechSynthesis.speak(msg);
     }
+  };
+
+  const openBookChapterVerse = (bookName, ch, vNum = null) => {
+    const found = BIBLE_BOOKS.find(
+      (b) => b.name.toLowerCase() === bookName.toLowerCase()
+    );
+    if (!found) return;
+    stopAudio();
+    setSelectedBook(found);
+    setChapter(Math.max(1, Math.min(found.ch, Number(ch) || 1)));
+    setTargetVerse(vNum ? Number(vNum) : null);
+    setTab("read");
+    setVoiceFeedback(
+      "Opened " + found.name + " Chapter " + ch + (vNum ? ", Verse " + vNum : "")
+    );
+  };
+
+  const parseAndOpenCommand = (rawText) => {
+    const lower = rawText.toLowerCase().trim();
+    const clean = lower
+      .replace(/chapter/gi, " ")
+      .replace(/open/gi, " ")
+      .replace(/read/gi, " ")
+      .replace(/\bwas\b/gi, "verse")
+      .trim();
+
+    setSearchQuery(rawText);
+
+    // 1. Check if user typed/spoke a Book + Chapter + Verse (e.g. "John chapter 5 verse 10")
+    const matchedBook = BIBLE_BOOKS.find((b) =>
+      clean.includes(b.name.toLowerCase())
+    );
+    if (matchedBook) {
+      setTopicResults(null);
+      const afterBook = clean.slice(
+        clean.indexOf(matchedBook.name.toLowerCase()) + matchedBook.name.length
+      );
+      const nums = afterBook.match(/\d+/g);
+      const ch = nums && nums[0] ? Number(nums[0]) : 1;
+      const vNum = nums && nums[1] ? Number(nums[1]) : null;
+      openBookChapterVerse(matchedBook.name, ch, vNum);
+      return;
+    }
+
+    // 2. Check Topic / Hinglish / Hindi search (e.g. "Parmeshwar Prem karta hai")
+    const matchedTopic = TOPIC_INDEX.find((t) =>
+      t.keys.some((k) => lower.includes(k))
+    );
+    if (matchedTopic) {
+      setTopicResults(matchedTopic);
+      setVoiceFeedback('Found related verses for "' + matchedTopic.title + '"');
+    } else {
+      setTopicResults(null);
+      setVoiceFeedback('No exact book or topic match for "' + rawText + '". Try "John 5:10" or "Parmeshwar prem".');
+    }
+  };
+
+  const handleVoiceSearch = () => {
+    const SpeechRecognition =
+      typeof window !== "undefined" &&
+      (window.SpeechRecognition || window.webkitSpeechRecognition);
+    if (!SpeechRecognition) {
+      setVoiceFeedback("Voice recognition is not supported on this browser.");
+      return;
+    }
+    stopAudio();
+    const recognition = new SpeechRecognition();
+    recognition.lang = "en-IN";
+    recognition.interimResults = false;
+    recognition.maxAlternatives = 1;
+    setIsListening(true);
+    setVoiceFeedback("Listening... Say a verse or topic (e.g. John 5 verse 10)");
+    recognition.onresult = (event) => {
+      const transcript = event.results[0][0].transcript;
+      setIsListening(false);
+      parseAndOpenCommand(transcript);
+    };
+    recognition.onerror = () => {
+      setIsListening(false);
+      setVoiceFeedback("Could not hear clearly. Please try again.");
+    };
+    recognition.onend = () => setIsListening(false);
+    recognition.start();
+  };
+
+  const handleSearchSubmit = (e) => {
+    e.preventDefault();
+    if (searchQuery.trim()) parseAndOpenCommand(searchQuery);
   };
 
   const getVerseKey = (bookName, ch, vNum) => bookName + " " + ch + ":" + vNum;
@@ -368,22 +548,19 @@ export default function App() {
 
   const toggleBookmark = () => {
     if (!activeVerse) return;
-    let updated;
-    if (isBookmarked(activeVerse.key)) {
-      updated = bookmarks.filter((b) => b.key !== activeVerse.key);
-    } else {
-      updated = [
-        {
-          key: activeVerse.key,
-          book: activeVerse.bookName,
-          chapter: activeVerse.chapter,
-          verse: activeVerse.verse,
-          text: activeVerse.text,
-          date: new Date().toLocaleDateString(),
-        },
-        ...bookmarks,
-      ];
-    }
+    const updated = isBookmarked(activeVerse.key)
+      ? bookmarks.filter((b) => b.key !== activeVerse.key)
+      : [
+          {
+            key: activeVerse.key,
+            book: activeVerse.bookName,
+            chapter: activeVerse.chapter,
+            verse: activeVerse.verse,
+            text: activeVerse.text,
+            date: new Date().toLocaleDateString(),
+          },
+          ...bookmarks,
+        ];
     setBookmarks(updated);
     localStorage.setItem("the_word_bookmarks", JSON.stringify(updated));
   };
@@ -404,31 +581,66 @@ export default function App() {
 
   const handleAddChurchProfile = (e) => {
     e.preventDefault();
-    if (!churchName.trim()) return;
+    setFormError("");
+    if (
+      !churchName.trim() ||
+      !churchCity.trim() ||
+      !churchLeaderPhone.trim() ||
+      !churchDeaconPhone.trim() ||
+      !churchGmail.trim()
+    ) {
+      setFormError(
+        "All required fields are mandatory: Church Name, City, Leader Mobile Number, Deacon Mobile Number, and Gmail ID."
+      );
+      return;
+    }
     const entry = {
       id: Date.now(),
       name: churchName.trim(),
-      city: churchCity.trim() || "Unspecified",
+      city: churchCity.trim(),
+      leaderRole: churchLeaderRole,
+      leaderPhone: churchLeaderPhone.trim(),
+      deaconPhone: churchDeaconPhone.trim(),
+      gmail: churchGmail.trim(),
       timing: churchTiming.trim() || "Sunday Worship",
-      contact: churchContact.trim(),
     };
     const updated = [entry, ...churchesList];
     setChurchesList(updated);
     localStorage.setItem("the_word_churches", JSON.stringify(updated));
     setChurchName("");
     setChurchCity("");
+    setChurchLeaderPhone("");
+    setChurchDeaconPhone("");
+    setChurchGmail("");
     setChurchTiming("");
-    setChurchContact("");
+    setShowChurchForm(false);
   };
 
   const handleAddLeaderProfile = (e) => {
     e.preventDefault();
-    if (!leaderName.trim()) return;
+    setFormError("");
+    if (
+      !leaderName.trim() ||
+      !leaderChurchName.trim() ||
+      !leaderCity.trim() ||
+      !leaderPhone.trim() ||
+      !leaderDeaconPhone.trim() ||
+      !leaderGmail.trim()
+    ) {
+      setFormError(
+        "All required fields are mandatory: Full Name, Church Name, Location, Your Mobile Number, Deacon Mobile Number, and Gmail ID."
+      );
+      return;
+    }
     const entry = {
       id: Date.now(),
       name: leaderName.trim(),
       role: leaderRole,
-      city: leaderCity.trim() || "Unspecified",
+      churchName: leaderChurchName.trim(),
+      city: leaderCity.trim(),
+      phone: leaderPhone.trim(),
+      deaconPhone: leaderDeaconPhone.trim(),
+      gmail: leaderGmail.trim(),
       message: leaderMessage.trim(),
       date: new Date().toLocaleDateString(),
     };
@@ -436,82 +648,13 @@ export default function App() {
     setLeadersList(updated);
     localStorage.setItem("the_word_leaders", JSON.stringify(updated));
     setLeaderName("");
+    setLeaderChurchName("");
     setLeaderCity("");
+    setLeaderPhone("");
+    setLeaderDeaconPhone("");
+    setLeaderGmail("");
     setLeaderMessage("");
-  };
-
-  const parseAndOpenCommand = (rawText) => {
-    const clean = rawText
-      .toLowerCase()
-      .replace(/chapter/gi, " ")
-      .replace(/open/gi, " ")
-      .replace(/read/gi, " ")
-      .replace(/was/gi, "verse")
-      .trim();
-
-    setSearchQuery(rawText);
-
-    const matchedBook = BIBLE_BOOKS.find((b) =>
-      clean.includes(b.name.toLowerCase())
-    );
-
-    if (matchedBook) {
-      const numMatch = clean.match(/(\d+)/);
-      const targetChapter = numMatch
-        ? Math.max(1, Math.min(matchedBook.ch, Number(numMatch[1])))
-        : 1;
-      stopAudio();
-      setSelectedBook(matchedBook);
-      setChapter(targetChapter);
-      setTab("read");
-      setVoiceFeedback("Opened " + matchedBook.name + " Chapter " + targetChapter);
-    } else {
-      setVoiceFeedback('Searching for "' + rawText + '"');
-    }
-  };
-
-  const handleVoiceSearch = () => {
-    const SpeechRecognition =
-      typeof window !== "undefined" &&
-      (window.SpeechRecognition || window.webkitSpeechRecognition);
-
-    if (!SpeechRecognition) {
-      setVoiceFeedback("Voice recognition is not supported on this browser.");
-      return;
-    }
-
-    stopAudio();
-    const recognition = new SpeechRecognition();
-    recognition.lang = "en-US";
-    recognition.interimResults = false;
-    recognition.maxAlternatives = 1;
-
-    setIsListening(true);
-    setVoiceFeedback("Listening... Say a book and chapter (e.g. John 3)");
-
-    recognition.onresult = (event) => {
-      const transcript = event.results[0][0].transcript;
-      setIsListening(false);
-      parseAndOpenCommand(transcript);
-    };
-
-    recognition.onerror = () => {
-      setIsListening(false);
-      setVoiceFeedback("Could not hear clearly. Please try again.");
-    };
-
-    recognition.onend = () => {
-      setIsListening(false);
-    };
-
-    recognition.start();
-  };
-
-  const handleSearchSubmit = (e) => {
-    e.preventDefault();
-    if (searchQuery.trim()) {
-      parseAndOpenCommand(searchQuery);
-    }
+    setShowLeaderForm(false);
   };
 
   const handleGenerateSermon = (e) => {
@@ -525,11 +668,10 @@ export default function App() {
       passage: selectedBook.name + " " + chapter,
       date: new Date().toLocaleDateString(),
       outline: [
-        "1. Scripture Reading & Context (" + selectedBook.name + " " + chapter + "): Read the verse aloud in its literal historical context.",
-        "2. Original Manuscript Meaning: Examine key Hebrew/Greek words and how they point directly to Christ.",
-        "3. " + lens + " Doctrinal Lens: Explain the clear biblical teaching faithfully without compromise.",
-        "4. Practical Application: 3 actionable steps for daily holiness, prayer, and love for the church.",
-        "5. Closing Prayer & Reflection: Invite listeners to respond in repentance and faith.",
+        "1. Scripture Reading & Context (" + selectedBook.name + " " + chapter + ")",
+        "2. Original Manuscript Meaning: Hebrew/Greek focus on " + topic,
+        "3. " + lens + " Doctrinal Lens: Faithful expository teaching.",
+        "4. Practical Application for daily holiness and church life.",
       ],
     };
     setGeneratedNote(newNote);
@@ -551,13 +693,6 @@ export default function App() {
 
   const openNearbyChurches = () => {
     const q = encodeURIComponent("Churches near " + (cityQuery.trim() || "me"));
-    window.open("https://www.google.com/maps/search/" + q, "_blank");
-  };
-
-  const openLeadersSearch = () => {
-    const q = encodeURIComponent(
-      "Reformed Baptist Brethren Bible Church Pastors Leaders near " + (cityQuery.trim() || "me")
-    );
     window.open("https://www.google.com/maps/search/" + q, "_blank");
   };
 
@@ -583,25 +718,21 @@ export default function App() {
         </select>
       </header>
 
-      {/* Welcome Announcement Modal */}
       {showAnnouncement && (
         <div style={styles.modalBackdrop}>
           <div style={styles.modal}>
             <h2 style={styles.modalTitle}>Announcement</h2>
             <p style={styles.modalText}>
-              Welcome to <strong>The Word</strong> — designed for clean, focused
-              Bible study across <strong>66 books (OT &amp; NT)</strong> in{" "}
-              <strong>8 languages</strong>.
+              Welcome to <strong>The Word</strong> — focused Bible study across{" "}
+              <strong>66 books</strong> in <strong>8 languages</strong>.
             </p>
             <p style={styles.modalText}>
-              <strong>Literal Translation Focus:</strong> This app emphasizes a
-              faithful, literal translation approach closely aligned with the{" "}
-              <strong>original Hebrew and Greek manuscripts</strong>.
+              <strong>Literal Translation Focus:</strong> Closely aligned with
+              the <strong>original Hebrew and Greek manuscripts</strong>.
             </p>
             <p style={styles.modalText}>
-              <strong>Privacy First:</strong> We do not collect, track, or share
-              your personal data. All notes, bookmarks, and profiles stay
-              strictly on your device.
+              <strong>Privacy First:</strong> No data collection or sharing. All
+              notes stay on your device.
             </p>
             <p style={styles.modalText}>
               <strong>WhatsApp Support:</strong> +91 9589490961
@@ -624,7 +755,6 @@ export default function App() {
         </div>
       )}
 
-      {/* Interactive Verse Study Modal */}
       {activeVerse && (
         <div style={styles.modalBackdrop} onClick={() => setActiveVerse(null)}>
           <div style={styles.verseModal} onClick={(e) => e.stopPropagation()}>
@@ -641,18 +771,12 @@ export default function App() {
                 >
                   {isBookmarked(activeVerse.key) ? "Bookmarked" : "Bookmark"}
                 </button>
-                <button
-                  onClick={() => setActiveVerse(null)}
-                  style={styles.closeBtn}
-                >
+                <button onClick={() => setActiveVerse(null)} style={styles.closeBtn}>
                   Close
                 </button>
               </div>
             </div>
-
             <p style={styles.selectedVerseText}>“{activeVerse.text}”</p>
-
-            {/* Panel Tabs */}
             <div style={styles.panelTabRow}>
               <button
                 onClick={() => setVersePanelTab("stephen")}
@@ -685,62 +809,28 @@ export default function App() {
                 Personal Note
               </button>
             </div>
-
             {versePanelTab === "stephen" && (
               <div style={styles.panelBody}>
-                <p style={styles.verse}>
-                  <strong>What This Verse Says:</strong> {activeVerse.key}{" "}
-                  speaks directly in its plain, literal sense from the{" "}
-                  {activeVerse.testament === "OT" ? "Hebrew" : "Greek"} text.
-                  Read carefully what God is declaring or commanding here.
-                </p>
-                <p style={styles.verse}>
-                  <strong>What It Wants to Convey:</strong> This passage reveals
-                  God&apos;s truth inside the flow of {activeVerse.bookName}{" "}
-                  {activeVerse.chapter}, calling the reader to clear faith,
-                  humility, and obedience.
-                </p>
-                <p style={styles.verse}>
-                  <strong>Key Teachings:</strong> Anchor your understanding in
-                  the surrounding verses, compare with cross-references across
-                  Scripture, and apply the message practically to daily life.
-                </p>
-                <p style={styles.verse}>
-                  <strong>Core Doctrines ({lens} Lens):</strong> Upholds the
-                  authority of Scripture, God&apos;s sovereign grace, holiness,
-                  and redemption accomplished in Jesus Christ.
-                </p>
+                <p style={styles.verse}><strong>What This Verse Says:</strong> Read {activeVerse.key} in its plain, literal sense from the original text.</p>
+                <p style={styles.verse}><strong>What It Wants to Convey:</strong> Reveals God&apos;s truth within {activeVerse.bookName} {activeVerse.chapter}.</p>
+                <p style={styles.verse}><strong>Key Teachings:</strong> Compare with surrounding verses and apply practically.</p>
+                <p style={styles.verse}><strong>Core Doctrines ({lens}):</strong> Scripture authority, God&apos;s grace, holiness, and Christ&apos;s redemption.</p>
               </div>
             )}
-
             {versePanelTab === "background" && activeBackground && (
               <div style={styles.panelBody}>
-                <p style={styles.verse}>
-                  <strong>Author (Who wrote it):</strong> {activeBackground.author}
-                </p>
-                <p style={styles.verse}>
-                  <strong>Purpose (Why it was written):</strong>{" "}
-                  {activeBackground.purpose}
-                </p>
-                <p style={styles.verse}>
-                  <strong>Time / Date (When it was written):</strong>{" "}
-                  {activeBackground.date}
-                </p>
-                <p style={styles.verse}>
-                  <strong>Circumstances:</strong> {activeBackground.circumstance}
-                </p>
-                <p style={styles.verse}>
-                  <strong>Audience (For whom it was written):</strong>{" "}
-                  {activeBackground.audience}
-                </p>
+                <p style={styles.verse}><strong>Author:</strong> {activeBackground.author}</p>
+                <p style={styles.verse}><strong>Purpose:</strong> {activeBackground.purpose}</p>
+                <p style={styles.verse}><strong>Date:</strong> {activeBackground.date}</p>
+                <p style={styles.verse}><strong>Circumstances:</strong> {activeBackground.circumstance}</p>
+                <p style={styles.verse}><strong>Audience:</strong> {activeBackground.audience}</p>
               </div>
             )}
-
             {versePanelTab === "personal" && (
               <div style={styles.panelBody}>
                 <textarea
                   rows={4}
-                  placeholder="Write your personal note or prayer for this verse..."
+                  placeholder="Write your personal note..."
                   value={noteDraft}
                   onChange={(e) => setNoteDraft(e.target.value)}
                   style={styles.textarea}
@@ -750,7 +840,6 @@ export default function App() {
                 </button>
               </div>
             )}
-
             <button
               style={{ ...styles.goBtn, width: "100%", padding: 11, marginTop: 10 }}
               onClick={fixVerseForMessage}
@@ -764,12 +853,11 @@ export default function App() {
       <main style={styles.main}>
         {tab === "read" && (
           <div>
-            {/* Search & Voice Command Bar */}
             <div style={styles.card}>
               <form onSubmit={handleSearchSubmit} style={styles.searchRow}>
                 <input
                   type="text"
-                  placeholder="Type or speak (e.g. John 3, Psalms 23)..."
+                  placeholder="John 5:10 or Parmeshwar prem..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   style={styles.searchInput}
@@ -782,31 +870,58 @@ export default function App() {
                     background: isListening ? "#dc2626" : "#1e3a8a",
                   }}
                 >
-                  {isListening ? "Listening..." : "Voice"}
+                  {isListening ? "..." : "Voice"}
                 </button>
                 <button type="submit" style={styles.goBtn}>
                   Open
                 </button>
               </form>
               {voiceFeedback && <div style={styles.feedback}>{voiceFeedback}</div>}
+
+              {topicResults && (
+                <div style={styles.topicBox}>
+                  <div style={styles.rowBetween}>
+                    <strong style={{ color: "#1e3a8a", fontSize: 13.5 }}>
+                      {topicResults.title}
+                    </strong>
+                    <button
+                      onClick={() => setTopicResults(null)}
+                      style={styles.closeBtn}
+                    >
+                      Clear
+                    </button>
+                  </div>
+                  {topicResults.refs.map((r, i) => (
+                    <div
+                      key={i}
+                      onClick={() => openBookChapterVerse(r.book, r.ch, r.v)}
+                      style={styles.topicItem}
+                    >
+                      <strong>
+                        {r.book} {r.ch}:{r.v}
+                      </strong>{" "}
+                      — {r.note}
+                    </div>
+                  ))}
+                </div>
+              )}
             </div>
 
             {fixedVerse && (
               <div style={styles.fixedBanner}>
-                <strong>Fixed Verse:</strong> {fixedVerse.key} —{" "}
-                {fixedVerse.text.slice(0, 70)}...
+                <strong>Fixed Verse:</strong> {fixedVerse.key}
               </div>
             )}
 
-            {/* Active Chapter Reader */}
             <div style={styles.card}>
               <div style={styles.rowBetween}>
                 <span style={styles.label}>
                   {selectedBook.name} {chapter}
+                  {targetVerse ? ":" + targetVerse : ""}
                 </span>
                 <div style={{ display: "flex", gap: 10, alignItems: "center" }}>
                   <button onClick={speakChapter} style={styles.audioBtn}>
-                    {isSpeaking ? "Stop Audio" : "Play Audio"}
+                    {isSpeaking ? "Stop" : "Play Audio"}
                   </button>
                   <label style={styles.checkLabel}>
                     <input
@@ -818,10 +933,6 @@ export default function App() {
                   </label>
                 </div>
               </div>
-              <div style={styles.tipText}>
-                Tap any verse for Stephen Note, Background, Personal Note, Bookmark, or to Fix Verse for a Message.
-              </div>
-
               <div style={styles.controlsRow}>
                 <select
                   value={selectedBook.id}
@@ -833,6 +944,7 @@ export default function App() {
                       stopAudio();
                       setSelectedBook(found);
                       setChapter(1);
+                      setTargetVerse(null);
                     }
                   }}
                   style={styles.select}
@@ -850,43 +962,41 @@ export default function App() {
                   value={chapter}
                   onChange={(e) => {
                     stopAudio();
-                    setChapter(
-                      Math.max(1, Math.min(selectedBook.ch, Number(e.target.value) || 1))
-                    );
+                    setChapter(Math.max(1, Math.min(selectedBook.ch, Number(e.target.value) || 1)));
+                    setTargetVerse(null);
                   }}
                   style={styles.chInput}
                 />
               </div>
 
               <div style={styles.scriptureBox}>
-                {loadingVerses && (
-                  <p style={styles.meta}>
-                    Loading {selectedBook.name} {chapter}...
-                  </p>
-                )}
-                {verseError && (
-                  <p style={{ color: "#b91c1c", fontSize: 13 }}>{verseError}</p>
-                )}
+                {loadingVerses && <p style={styles.meta}>Loading {selectedBook.name} {chapter}...</p>}
+                {verseError && <p style={{ color: "#b91c1c", fontSize: 13 }}>{verseError}</p>}
                 {!loadingVerses &&
                   !verseError &&
                   verses.map((v) => {
                     const vKey = getVerseKey(selectedBook.name, chapter, v.verse);
                     const hasNote = Boolean(personalNotes[vKey]);
                     const bookmarked = isBookmarked(vKey);
+                    const isHighlighted = targetVerse === v.verse;
                     const isGospel = selectedBook.id >= 40 && selectedBook.id <= 43;
                     const looksLikeJesusWords =
-                      isGospel &&
-                      redLetter &&
-                      (v.text.includes("“") || v.text.includes('"'));
+                      isGospel && redLetter && (v.text.includes("“") || v.text.includes('"'));
 
                     return (
                       <p
                         key={v.verse}
+                        ref={(el) => (verseRefs.current[v.verse] = el)}
                         onClick={() => openVersePanel(v)}
                         style={{
                           ...styles.verseClickable,
                           color: looksLikeJesusWords ? "#b91c1c" : "#0f172a",
-                          background: bookmarked ? "#fef9c3" : "transparent",
+                          background: isHighlighted
+                            ? "#fde68a"
+                            : bookmarked
+                            ? "#fef9c3"
+                            : "transparent",
+                          borderLeft: isHighlighted ? "4px solid #d97706" : "4px solid transparent",
                         }}
                       >
                         <span style={styles.verseNum}>{v.verse}</span>
@@ -903,22 +1013,16 @@ export default function App() {
               </div>
             </div>
 
-            {/* 66 Books Quick Grid */}
             <div style={styles.card}>
-              <h4 style={styles.cardTitle}>66 Books (Old &amp; New Testament)</h4>
+              <h4 style={styles.cardTitle}>66 Books</h4>
               <div style={styles.bookGrid}>
                 {filteredBooks.map((b) => (
                   <button
                     key={b.id}
-                    onClick={() => {
-                      stopAudio();
-                      setSelectedBook(b);
-                      setChapter(1);
-                    }}
+                    onClick={() => openBookChapterVerse(b.name, 1, null)}
                     style={{
                       ...styles.bookPill,
-                      background:
-                        selectedBook.id === b.id ? "#1e3a8a" : "#f1f5f9",
+                      background: selectedBook.id === b.id ? "#1e3a8a" : "#f1f5f9",
                       color: selectedBook.id === b.id ? "#fff" : "#1e293b",
                     }}
                   >
@@ -935,16 +1039,11 @@ export default function App() {
             <form onSubmit={handleGenerateSermon} style={styles.card}>
               <h3 style={styles.cardTitle}>Study &amp; Sermon Generator</h3>
               <label style={styles.smallLabel}>Theological Tradition</label>
-              <select
-                value={lens}
-                onChange={(e) => setLens(e.target.value)}
-                style={styles.input}
-              >
+              <select value={lens} onChange={(e) => setLens(e.target.value)} style={styles.input}>
                 <option value="Reformed Baptist">Reformed Baptist</option>
                 <option value="Baptist">Baptist</option>
                 <option value="Brethren">Brethren</option>
               </select>
-
               <label style={styles.smallLabel}>Duration (5–60 Minutes)</label>
               <input
                 type="number"
@@ -954,11 +1053,10 @@ export default function App() {
                 onChange={(e) => setSermonMins(Number(e.target.value) || 15)}
                 style={styles.input}
               />
-
               <label style={styles.smallLabel}>Verse, Topic, or Question</label>
               <input
                 type="text"
-                placeholder="e.g. John 3:16, Salvation by Grace, Prayer..."
+                placeholder="e.g. John 3:16, Salvation by Grace..."
                 value={sermonTopic}
                 onChange={(e) => setSermonTopic(e.target.value)}
                 style={styles.input}
@@ -967,20 +1065,16 @@ export default function App() {
                 Generate Sermon &amp; Study Notes
               </button>
             </form>
-
             {generatedNote && (
               <div style={styles.card}>
                 <h4 style={styles.cardTitle}>
                   {generatedNote.topic} ({generatedNote.duration})
                 </h4>
                 <p style={styles.meta}>
-                  {generatedNote.lens} | {generatedNote.passage} |{" "}
-                  {generatedNote.date}
+                  {generatedNote.lens} | {generatedNote.passage} | {generatedNote.date}
                 </p>
                 {generatedNote.outline.map((line, idx) => (
-                  <p key={idx} style={styles.verse}>
-                    {line}
-                  </p>
+                  <p key={idx} style={styles.verse}>{line}</p>
                 ))}
               </div>
             )}
@@ -990,14 +1084,7 @@ export default function App() {
         {tab === "live" && (
           <div style={styles.card}>
             <h3 style={styles.cardTitle}>Live Fellowship Meeting</h3>
-            <p style={styles.verse}>
-              Free Plan Limit: Up to <strong>100 participants</strong> for{" "}
-              <strong>1 hour</strong> per session.
-            </p>
-            <p style={styles.verse}>
-              Host or join Bible study sessions and prayer meetings safely with
-              full privacy.
-            </p>
+            <p style={styles.verse}>Free Plan Limit: Up to <strong>100 participants</strong> for <strong>1 hour</strong>.</p>
             <button style={styles.primaryBtnFull} onClick={openWhatsApp}>
               Start / Request Live Meeting Link
             </button>
@@ -1006,26 +1093,23 @@ export default function App() {
 
         {tab === "church" && (
           <div>
-            {/* Sub-tab switch between Nearby Churches and Leaders */}
             <div style={styles.card}>
               <div style={styles.twoCol}>
                 <button
-                  onClick={() => setChurchSubTab("churches")}
-                  style={
-                    churchSubTab === "churches"
-                      ? styles.primaryBtnFull
-                      : styles.secondaryBtnFull
-                  }
+                  onClick={() => {
+                    setChurchSubTab("churches");
+                    setFormError("");
+                  }}
+                  style={churchSubTab === "churches" ? styles.primaryBtnFull : styles.secondaryBtnFull}
                 >
                   Nearby Churches
                 </button>
                 <button
-                  onClick={() => setChurchSubTab("leaders")}
-                  style={
-                    churchSubTab === "leaders"
-                      ? styles.primaryBtnFull
-                      : styles.secondaryBtnFull
-                  }
+                  onClick={() => {
+                    setChurchSubTab("leaders");
+                    setFormError("");
+                  }}
+                  style={churchSubTab === "leaders" ? styles.primaryBtnFull : styles.secondaryBtnFull}
                 >
                   Leaders
                 </button>
@@ -1035,70 +1119,108 @@ export default function App() {
             {churchSubTab === "churches" && (
               <div>
                 <div style={styles.card}>
-                  <h3 style={styles.cardTitle}>Find Nearby Churches (Google Maps)</h3>
-                  <input
-                    type="text"
-                    placeholder="Enter city or area (e.g. Pune)"
-                    value={cityQuery}
-                    onChange={(e) => setCityQuery(e.target.value)}
-                    style={styles.input}
-                  />
-                  <button style={styles.primaryBtnFull} onClick={openNearbyChurches}>
-                    Search Churches on Maps
-                  </button>
+                  <div style={styles.rowBetween}>
+                    <h3 style={{ margin: 0, fontSize: 16 }}>Nearby Churches</h3>
+                    <button
+                      style={styles.goBtn}
+                      onClick={() => {
+                        setShowChurchForm(!showChurchForm);
+                        setFormError("");
+                      }}
+                    >
+                      {showChurchForm ? "Cancel" : "+ Create Church"}
+                    </button>
+                  </div>
+                  <div style={styles.searchRow}>
+                    <input
+                      type="text"
+                      placeholder="City (e.g. Pune)"
+                      value={cityQuery}
+                      onChange={(e) => setCityQuery(e.target.value)}
+                      style={styles.searchInput}
+                    />
+                    <button style={styles.primaryBtn} onClick={openNearbyChurches}>
+                      Maps
+                    </button>
+                  </div>
                 </div>
 
-                <form onSubmit={handleAddChurchProfile} style={styles.card}>
-                  <h3 style={styles.cardTitle}>Create / Add Church Profile</h3>
-                  <input
-                    type="text"
-                    placeholder="Church Name"
-                    value={churchName}
-                    onChange={(e) => setChurchName(e.target.value)}
-                    style={styles.input}
-                  />
-                  <input
-                    type="text"
-                    placeholder="City / Area"
-                    value={churchCity}
-                    onChange={(e) => setChurchCity(e.target.value)}
-                    style={styles.input}
-                  />
-                  <input
-                    type="text"
-                    placeholder="Meeting Timings (e.g. Sun 10:00 AM)"
-                    value={churchTiming}
-                    onChange={(e) => setChurchTiming(e.target.value)}
-                    style={styles.input}
-                  />
-                  <input
-                    type="text"
-                    placeholder="Contact Number or Email"
-                    value={churchContact}
-                    onChange={(e) => setChurchContact(e.target.value)}
-                    style={styles.input}
-                  />
-                  <button type="submit" style={styles.primaryBtnFull}>
-                    Save Church Profile
-                  </button>
-                </form>
+                {showChurchForm && (
+                  <form onSubmit={handleAddChurchProfile} style={styles.card}>
+                    <h4 style={styles.cardTitle}>Register Church Profile</h4>
+                    <p style={styles.meta}>
+                      * Leader Mobile Number, Deacon Mobile Number, and Gmail ID are mandatory.
+                    </p>
+                    {formError && <div style={styles.errorBox}>{formError}</div>}
+                    <input
+                      type="text"
+                      placeholder="Church Name *"
+                      value={churchName}
+                      onChange={(e) => setChurchName(e.target.value)}
+                      style={styles.input}
+                    />
+                    <input
+                      type="text"
+                      placeholder="City / Location *"
+                      value={churchCity}
+                      onChange={(e) => setChurchCity(e.target.value)}
+                      style={styles.input}
+                    />
+                    <label style={styles.smallLabel}>Primary Leader Role *</label>
+                    <select
+                      value={churchLeaderRole}
+                      onChange={(e) => setChurchLeaderRole(e.target.value)}
+                      style={styles.input}
+                    >
+                      <option value="Pastor">Pastor + Deacon</option>
+                      <option value="Elder">Elder + Deacon</option>
+                      <option value="Bishop">Bishop + Deacon</option>
+                      <option value="Evangelist">Evangelist + Deacon</option>
+                    </select>
+                    <input
+                      type="tel"
+                      placeholder={churchLeaderRole + " Mobile Number *"}
+                      value={churchLeaderPhone}
+                      onChange={(e) => setChurchLeaderPhone(e.target.value)}
+                      style={styles.input}
+                    />
+                    <input
+                      type="tel"
+                      placeholder="Deacon Mobile Number (Mandatory) *"
+                      value={churchDeaconPhone}
+                      onChange={(e) => setChurchDeaconPhone(e.target.value)}
+                      style={styles.input}
+                    />
+                    <input
+                      type="email"
+                      placeholder="Church Gmail ID *"
+                      value={churchGmail}
+                      onChange={(e) => setChurchGmail(e.target.value)}
+                      style={styles.input}
+                    />
+                    <input
+                      type="text"
+                      placeholder="Meeting Timings (e.g. Sun 10:00 AM)"
+                      value={churchTiming}
+                      onChange={(e) => setChurchTiming(e.target.value)}
+                      style={styles.input}
+                    />
+                    <button type="submit" style={styles.primaryBtnFull}>
+                      Submit &amp; Save Church
+                    </button>
+                  </form>
+                )}
 
                 <div style={styles.card}>
-                  <h4 style={styles.cardTitle}>
-                    Saved Church Profiles ({churchesList.length})
-                  </h4>
-                  {churchesList.length === 0 ? (
-                    <p style={styles.meta}>No church profiles added yet.</p>
-                  ) : (
-                    churchesList.map((c) => (
-                      <div key={c.id} style={styles.savedItem}>
-                        <strong>{c.name}</strong> ({c.city})
-                        <div style={styles.meta}>
-                          {c.timing} {c.contact ? " | " + c.contact : ""}
-                        </div>
+                  <h4 style={styles.cardTitle}>Churches List ({churchesList.length})</h4>
+                  {churchesList.map((c) => (
+                    <div key={c.id} style={styles.savedItem}>
+                      <strong>{c.name}</strong> — {c.city}
+                      <div style={styles.meta}>
+                        {c.leaderRole} &amp; Deacon Verified | {c.timing}
                       </div>
-                    ))
-                  )}
+                    </div>
+                  ))}
                 </div>
               </div>
             )}
@@ -1106,80 +1228,106 @@ export default function App() {
             {churchSubTab === "leaders" && (
               <div>
                 <div style={styles.card}>
-                  <h3 style={styles.cardTitle}>Find Church Leaders (Google Maps)</h3>
-                  <input
-                    type="text"
-                    placeholder="Enter city or area (e.g. Pune)"
-                    value={cityQuery}
-                    onChange={(e) => setCityQuery(e.target.value)}
-                    style={styles.input}
-                  />
-                  <button style={styles.primaryBtnFull} onClick={openLeadersSearch}>
-                    Search Leaders on Maps
-                  </button>
+                  <div style={styles.rowBetween}>
+                    <h3 style={{ margin: 0, fontSize: 16 }}>Leaders &amp; Messages</h3>
+                    <button
+                      style={styles.goBtn}
+                      onClick={() => {
+                        setShowLeaderForm(!showLeaderForm);
+                        setFormError("");
+                      }}
+                    >
+                      {showLeaderForm ? "Cancel" : "+ Create Account"}
+                    </button>
+                  </div>
+                  <p style={styles.meta}>
+                    Only Pastor, Deacon, Elder, Evangelist, and Bishop can register. Deacon mobile number is required for all.
+                  </p>
                 </div>
 
-                <form onSubmit={handleAddLeaderProfile} style={styles.card}>
-                  <h3 style={styles.cardTitle}>Create Leader Profile / Post Message</h3>
-                  <input
-                    type="text"
-                    placeholder="Full Name"
-                    value={leaderName}
-                    onChange={(e) => setLeaderName(e.target.value)}
-                    style={styles.input}
-                  />
-                  <label style={styles.smallLabel}>Role / Office</label>
-                  <select
-                    value={leaderRole}
-                    onChange={(e) => setLeaderRole(e.target.value)}
-                    style={styles.input}
-                  >
-                    <option value="Pastor">Pastor</option>
-                    <option value="Evangelist">Evangelist</option>
-                    <option value="Deacon">Deacon</option>
-                    <option value="Bishop">Bishop</option>
-                    <option value="Elder">Elder</option>
-                  </select>
-                  <input
-                    type="text"
-                    placeholder="City / Church Fellowship"
-                    value={leaderCity}
-                    onChange={(e) => setLeaderCity(e.target.value)}
-                    style={styles.input}
-                  />
-                  <textarea
-                    rows={3}
-                    placeholder="Share a Scripture message, encouragement, or teaching note..."
-                    value={leaderMessage}
-                    onChange={(e) => setLeaderMessage(e.target.value)}
-                    style={styles.textarea}
-                  />
-                  <button type="submit" style={styles.primaryBtnFull}>
-                    Save Leader Profile &amp; Message
-                  </button>
-                </form>
+                {showLeaderForm && (
+                  <form onSubmit={handleAddLeaderProfile} style={styles.card}>
+                    <h4 style={styles.cardTitle}>Leader Registration / Post Message</h4>
+                    {formError && <div style={styles.errorBox}>{formError}</div>}
+                    <input
+                      type="text"
+                      placeholder="Full Name *"
+                      value={leaderName}
+                      onChange={(e) => setLeaderName(e.target.value)}
+                      style={styles.input}
+                    />
+                    <label style={styles.smallLabel}>Select Role *</label>
+                    <select
+                      value={leaderRole}
+                      onChange={(e) => setLeaderRole(e.target.value)}
+                      style={styles.input}
+                    >
+                      <option value="Pastor">Pastor</option>
+                      <option value="Deacon">Deacon</option>
+                      <option value="Elder">Elder</option>
+                      <option value="Evangelist">Evangelist</option>
+                      <option value="Bishop">Bishop</option>
+                    </select>
+                    <input
+                      type="text"
+                      placeholder="Church Name *"
+                      value={leaderChurchName}
+                      onChange={(e) => setLeaderChurchName(e.target.value)}
+                      style={styles.input}
+                    />
+                    <input
+                      type="text"
+                      placeholder="Location / City *"
+                      value={leaderCity}
+                      onChange={(e) => setLeaderCity(e.target.value)}
+                      style={styles.input}
+                    />
+                    <input
+                      type="tel"
+                      placeholder="Your Mobile Number *"
+                      value={leaderPhone}
+                      onChange={(e) => setLeaderPhone(e.target.value)}
+                      style={styles.input}
+                    />
+                    <input
+                      type="tel"
+                      placeholder="Deacon Mobile Number (Mandatory) *"
+                      value={leaderDeaconPhone}
+                      onChange={(e) => setLeaderDeaconPhone(e.target.value)}
+                      style={styles.input}
+                    />
+                    <input
+                      type="email"
+                      placeholder="Gmail ID *"
+                      value={leaderGmail}
+                      onChange={(e) => setLeaderGmail(e.target.value)}
+                      style={styles.input}
+                    />
+                    <textarea
+                      rows={3}
+                      placeholder="Post a Scripture message or encouragement..."
+                      value={leaderMessage}
+                      onChange={(e) => setLeaderMessage(e.target.value)}
+                      style={styles.textarea}
+                    />
+                    <button type="submit" style={styles.primaryBtnFull}>
+                      Create Leader Account &amp; Post
+                    </button>
+                  </form>
+                )}
 
                 <div style={styles.card}>
-                  <h4 style={styles.cardTitle}>
-                    Leader Profiles &amp; Messages ({leadersList.length})
-                  </h4>
-                  {leadersList.length === 0 ? (
-                    <p style={styles.meta}>No leader profiles added yet.</p>
-                  ) : (
-                    leadersList.map((ld) => (
-                      <div key={ld.id} style={styles.savedItem}>
-                        <strong>
-                          {ld.name} — {ld.role}
-                        </strong>{" "}
-                        ({ld.city})
-                        {ld.message && (
-                          <p style={{ margin: "4px 0 0 0", fontSize: 13 }}>
-                            {ld.message}
-                          </p>
-                        )}
-                      </div>
-                    ))
-                  )}
+                  <h4 style={styles.cardTitle}>Messages from Leaders ({leadersList.length})</h4>
+                  {leadersList.map((ld) => (
+                    <div key={ld.id} style={styles.savedItem}>
+                      <strong>{ld.name} — {ld.role}</strong> ({ld.churchName}, {ld.city})
+                      {ld.message && (
+                        <p style={{ margin: "4px 0 0 0", fontSize: 13.5, lineHeight: 1.5 }}>
+                          {ld.message}
+                        </p>
+                      )}
+                    </div>
+                  ))}
                 </div>
               </div>
             )}
@@ -1190,50 +1338,28 @@ export default function App() {
           <div>
             <div style={styles.card}>
               <h3 style={styles.cardTitle}>Profile &amp; Settings</h3>
-              <label style={styles.smallLabel}>Your Display Name</label>
               <input
                 type="text"
-                placeholder="Enter your name"
+                placeholder="Your Display Name"
                 value={profileName}
                 onChange={(e) => setProfileName(e.target.value)}
                 style={styles.input}
               />
-              <button
-                style={styles.secondaryBtnFull}
-                onClick={() => setShowAnnouncement(true)}
-              >
+              <button style={styles.secondaryBtnFull} onClick={() => setShowAnnouncement(true)}>
                 Replay Welcome Announcement
               </button>
               <button style={styles.whatsappBtn} onClick={openWhatsApp}>
                 WhatsApp Support: +91 9589490961
               </button>
             </div>
-
             <div style={styles.card}>
-              <h3 style={styles.cardTitle}>
-                Bookmarks ({bookmarks.length})
-              </h3>
+              <h3 style={styles.cardTitle}>Bookmarks ({bookmarks.length})</h3>
               {bookmarks.length === 0 ? (
-                <p style={styles.meta}>No bookmarked verses yet.</p>
+                <p style={styles.meta}>No bookmarks yet.</p>
               ) : (
                 bookmarks.map((b) => (
                   <div key={b.key} style={styles.savedItem}>
                     <strong>{b.key}:</strong> {b.text}
-                  </div>
-                ))
-              )}
-            </div>
-
-            <div style={styles.card}>
-              <h3 style={styles.cardTitle}>
-                Saved Messages ({savedMessages.length})
-              </h3>
-              {savedMessages.length === 0 ? (
-                <p style={styles.meta}>No saved study outlines yet.</p>
-              ) : (
-                savedMessages.map((m) => (
-                  <div key={m.id} style={styles.savedItem}>
-                    <strong>{m.topic}</strong> — {m.lens} ({m.duration})
                   </div>
                 ))
               )}
@@ -1262,295 +1388,60 @@ export default function App() {
 }
 
 const styles = {
-  app: {
-    fontFamily: "system-ui, -apple-system, sans-serif",
-    background: "#f8fafc",
-    minHeight: "100vh",
-    paddingBottom: 72,
-    color: "#0f172a",
-  },
-  header: {
-    background: "#1e3a8a",
-    color: "#fff",
-    padding: "14px 16px",
-    display: "flex",
-    justifyContent: "space-between",
-    alignItems: "center",
-    position: "sticky",
-    top: 0,
-    zIndex: 10,
-  },
+  app: { fontFamily: "system-ui, -apple-system, sans-serif", background: "#f8fafc", minHeight: "100vh", paddingBottom: 72, color: "#0f172a" },
+  header: { background: "#1e3a8a", color: "#fff", padding: "14px 16px", display: "flex", justifyContent: "space-between", alignItems: "center", position: "sticky", top: 0, zIndex: 10 },
   title: { fontSize: 20, fontWeight: 700 },
   subtitle: { fontSize: 11, opacity: 0.85 },
-  langSelect: {
-    padding: "6px 8px",
-    borderRadius: 6,
-    border: "none",
-    fontSize: 12,
-  },
+  langSelect: { padding: "6px 8px", borderRadius: 6, border: "none", fontSize: 12 },
   main: { padding: 14, maxWidth: 720, margin: "0 auto" },
-  card: {
-    background: "#fff",
-    borderRadius: 10,
-    padding: 14,
-    marginBottom: 12,
-    boxShadow: "0 1px 3px rgba(0,0,0,0.08)",
-  },
-  fixedBanner: {
-    background: "#fef3c7",
-    border: "1px solid #f59e0b",
-    padding: "10px 12px",
-    borderRadius: 8,
-    marginBottom: 12,
-    fontSize: 13,
-  },
+  card: { background: "#fff", borderRadius: 10, padding: 14, marginBottom: 12, boxShadow: "0 1px 3px rgba(0,0,0,0.08)" },
+  fixedBanner: { background: "#fef3c7", border: "1px solid #f59e0b", padding: "8px 12px", borderRadius: 8, marginBottom: 10, fontSize: 13 },
+  topicBox: { marginTop: 10, background: "#eff6ff", border: "1px solid #bfdbfe", borderRadius: 8, padding: 10 },
+  topicItem: { padding: "6px 4px", borderBottom: "1px solid #dbeafe", fontSize: 13, cursor: "pointer" },
+  errorBox: { background: "#fee2e2", color: "#b91c1c", padding: 8, borderRadius: 6, fontSize: 12.5, marginBottom: 10 },
   cardTitle: { margin: "0 0 8px 0", fontSize: 16 },
-  tipText: { fontSize: 12, color: "#475569", marginBottom: 10 },
   searchRow: { display: "flex", gap: 6 },
-  searchInput: {
-    flex: 1,
-    padding: 10,
-    borderRadius: 6,
-    border: "1px solid #cbd5e1",
-    fontSize: 14,
-  },
-  micBtn: {
-    color: "#fff",
-    border: "none",
-    padding: "0 12px",
-    borderRadius: 6,
-    fontWeight: 600,
-    fontSize: 13,
-    cursor: "pointer",
-  },
-  goBtn: {
-    background: "#0f766e",
-    color: "#fff",
-    border: "none",
-    padding: "0 14px",
-    borderRadius: 6,
-    fontWeight: 600,
-    fontSize: 13,
-    cursor: "pointer",
-  },
+  searchInput: { flex: 1, padding: 10, borderRadius: 6, border: "1px solid #cbd5e1", fontSize: 14 },
+  micBtn: { color: "#fff", border: "none", padding: "0 12px", borderRadius: 6, fontWeight: 600, fontSize: 13, cursor: "pointer" },
+  goBtn: { background: "#0f766e", color: "#fff", border: "none", padding: "8px 12px", borderRadius: 6, fontWeight: 600, fontSize: 13, cursor: "pointer" },
   feedback: { marginTop: 8, fontSize: 12.5, color: "#1e3a8a", fontWeight: 500 },
-  rowBetween: {
-    display: "flex",
-    justifyContent: "space-between",
-    alignItems: "center",
-    marginBottom: 8,
-    flexWrap: "wrap",
-    gap: 8,
-  },
-  audioBtn: {
-    background: "#0284c7",
-    color: "#fff",
-    border: "none",
-    padding: "5px 10px",
-    borderRadius: 6,
-    fontSize: 12,
-    fontWeight: 600,
-    cursor: "pointer",
-  },
+  rowBetween: { display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 8, flexWrap: "wrap", gap: 8 },
+  audioBtn: { background: "#0284c7", color: "#fff", border: "none", padding: "5px 10px", borderRadius: 6, fontSize: 12, fontWeight: 600, cursor: "pointer" },
   controlsRow: { display: "flex", gap: 8, marginBottom: 12 },
-  select: {
-    flex: 1,
-    padding: 8,
-    borderRadius: 6,
-    border: "1px solid #cbd5e1",
-  },
-  chInput: {
-    width: 72,
-    padding: 8,
-    borderRadius: 6,
-    border: "1px solid #cbd5e1",
-  },
-  scriptureBox: {
-    background: "#f8fafc",
-    padding: 10,
-    borderRadius: 8,
-    border: "1px solid #e2e8f0",
-    maxHeight: "55vh",
-    overflowY: "auto",
-  },
+  select: { flex: 1, padding: 8, borderRadius: 6, border: "1px solid #cbd5e1" },
+  chInput: { width: 72, padding: 8, borderRadius: 6, border: "1px solid #cbd5e1" },
+  scriptureBox: { background: "#f8fafc", padding: 10, borderRadius: 8, border: "1px solid #e2e8f0", maxHeight: "55vh", overflowY: "auto" },
   verse: { margin: "0 0 10px 0", lineHeight: 1.6, fontSize: 14.5 },
-  verseClickable: {
-    margin: "0 0 6px 0",
-    padding: "6px 8px",
-    borderRadius: 6,
-    lineHeight: 1.6,
-    fontSize: 14.5,
-    cursor: "pointer",
-  },
+  verseClickable: { margin: "0 0 6px 0", padding: "6px 8px", borderRadius: 6, lineHeight: 1.6, fontSize: 14.5, cursor: "pointer" },
   verseNum: { color: "#1e3a8a", fontWeight: 700, marginRight: 6 },
   verseTag: { fontSize: 11, color: "#b45309", fontWeight: 700 },
-  input: {
-    width: "100%",
-    padding: 10,
-    borderRadius: 6,
-    border: "1px solid #cbd5e1",
-    marginBottom: 10,
-    boxSizing: "border-box",
-  },
-  textarea: {
-    width: "100%",
-    padding: 10,
-    borderRadius: 6,
-    border: "1px solid #cbd5e1",
-    marginBottom: 8,
-    boxSizing: "border-box",
-    fontFamily: "inherit",
-  },
+  input: { width: "100%", padding: 10, borderRadius: 6, border: "1px solid #cbd5e1", marginBottom: 10, boxSizing: "border-box" },
+  textarea: { width: "100%", padding: 10, borderRadius: 6, border: "1px solid #cbd5e1", marginBottom: 8, boxSizing: "border-box", fontFamily: "inherit" },
   smallLabel: { display: "block", fontSize: 12, marginBottom: 4, color: "#475569" },
   label: { fontWeight: 700, fontSize: 15 },
   checkLabel: { fontSize: 13 },
   bookGrid: { display: "flex", flexWrap: "wrap", gap: 6, maxHeight: 220, overflowY: "auto" },
-  bookPill: {
-    border: "none",
-    padding: "6px 10px",
-    borderRadius: 6,
-    fontSize: 12,
-    cursor: "pointer",
-  },
+  bookPill: { border: "none", padding: "6px 10px", borderRadius: 6, fontSize: 12, cursor: "pointer" },
   twoCol: { display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 },
-  primaryBtn: {
-    background: "#1e3a8a",
-    color: "#fff",
-    border: "none",
-    padding: "10px 16px",
-    borderRadius: 6,
-    fontWeight: 600,
-    cursor: "pointer",
-  },
-  primaryBtnFull: {
-    width: "100%",
-    background: "#1e3a8a",
-    color: "#fff",
-    border: "none",
-    padding: 12,
-    borderRadius: 6,
-    fontWeight: 600,
-    cursor: "pointer",
-  },
-  secondaryBtn: {
-    background: "#e2e8f0",
-    color: "#0f172a",
-    border: "none",
-    padding: "10px 14px",
-    borderRadius: 6,
-    fontWeight: 600,
-    cursor: "pointer",
-  },
-  secondaryBtnFull: {
-    width: "100%",
-    background: "#e2e8f0",
-    color: "#0f172a",
-    border: "none",
-    padding: 10,
-    borderRadius: 6,
-    fontWeight: 600,
-    marginBottom: 8,
-    cursor: "pointer",
-  },
-  whatsappBtn: {
-    width: "100%",
-    background: "#16a34a",
-    color: "#fff",
-    border: "none",
-    padding: 12,
-    borderRadius: 6,
-    fontWeight: 600,
-    cursor: "pointer",
-  },
-  savedItem: {
-    padding: "8px 0",
-    borderBottom: "1px solid #e2e8f0",
-    fontSize: 13,
-  },
+  primaryBtn: { background: "#1e3a8a", color: "#fff", border: "none", padding: "10px 16px", borderRadius: 6, fontWeight: 600, cursor: "pointer" },
+  primaryBtnFull: { width: "100%", background: "#1e3a8a", color: "#fff", border: "none", padding: 12, borderRadius: 6, fontWeight: 600, cursor: "pointer" },
+  secondaryBtn: { background: "#e2e8f0", color: "#0f172a", border: "none", padding: "10px 14px", borderRadius: 6, fontWeight: 600, cursor: "pointer" },
+  secondaryBtnFull: { width: "100%", background: "#e2e8f0", color: "#0f172a", border: "none", padding: 10, borderRadius: 6, fontWeight: 600, cursor: "pointer" },
+  whatsappBtn: { width: "100%", background: "#16a34a", color: "#fff", border: "none", padding: 12, borderRadius: 6, fontWeight: 600, marginTop: 8, cursor: "pointer" },
+  savedItem: { padding: "8px 0", borderBottom: "1px solid #e2e8f0", fontSize: 13 },
   meta: { fontSize: 12, color: "#64748b", margin: "0 0 8px 0" },
-  modalBackdrop: {
-    position: "fixed",
-    inset: 0,
-    background: "rgba(0,0,0,0.5)",
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "center",
-    padding: 16,
-    zIndex: 50,
-  },
-  modal: {
-    background: "#fff",
-    padding: 20,
-    borderRadius: 12,
-    maxWidth: 380,
-    width: "100%",
-  },
-  verseModal: {
-    background: "#fff",
-    padding: 18,
-    borderRadius: 12,
-    maxWidth: 440,
-    width: "100%",
-    maxHeight: "85vh",
-    overflowY: "auto",
-  },
-  selectedVerseText: {
-    fontSize: 13.5,
-    fontStyle: "italic",
-    background: "#f1f5f9",
-    padding: 10,
-    borderRadius: 6,
-    margin: "8px 0 12px 0",
-  },
-  panelTabRow: {
-    display: "flex",
-    borderBottom: "1px solid #e2e8f0",
-    marginBottom: 10,
-  },
-  panelTab: {
-    flex: 1,
-    background: "none",
-    border: "none",
-    padding: "8px 4px",
-    fontSize: 13,
-    fontWeight: 600,
-    cursor: "pointer",
-  },
+  modalBackdrop: { position: "fixed", inset: 0, background: "rgba(0,0,0,0.5)", display: "flex", alignItems: "center", justifyContent: "center", padding: 16, zIndex: 50 },
+  modal: { background: "#fff", padding: 20, borderRadius: 12, maxWidth: 380, width: "100%" },
+  verseModal: { background: "#fff", padding: 18, borderRadius: 12, maxWidth: 440, width: "100%", maxHeight: "85vh", overflowY: "auto" },
+  selectedVerseText: { fontSize: 13.5, fontStyle: "italic", background: "#f1f5f9", padding: 10, borderRadius: 6, margin: "8px 0 12px 0" },
+  panelTabRow: { display: "flex", borderBottom: "1px solid #e2e8f0", marginBottom: 10 },
+  panelTab: { flex: 1, background: "none", border: "none", padding: "8px 4px", fontSize: 13, fontWeight: 600, cursor: "pointer" },
   panelBody: { minHeight: 90 },
-  smallActionBtn: {
-    border: "none",
-    padding: "5px 10px",
-    borderRadius: 6,
-    fontSize: 12,
-    fontWeight: 600,
-    cursor: "pointer",
-  },
-  closeBtn: {
-    background: "#e2e8f0",
-    border: "none",
-    padding: "5px 10px",
-    borderRadius: 6,
-    fontSize: 12,
-    cursor: "pointer",
-  },
+  smallActionBtn: { border: "none", padding: "5px 10px", borderRadius: 6, fontSize: 12, fontWeight: 600, cursor: "pointer" },
+  closeBtn: { background: "#e2e8f0", border: "none", padding: "5px 10px", borderRadius: 6, fontSize: 12, cursor: "pointer" },
   modalTitle: { margin: "0 0 10px 0", color: "#1e3a8a" },
   modalText: { fontSize: 14, lineHeight: 1.5, margin: "0 0 10px 0" },
   modalBtns: { display: "flex", justifyContent: "space-between", gap: 10, marginTop: 14 },
-  nav: {
-    position: "fixed",
-    bottom: 0,
-    left: 0,
-    right: 0,
-    background: "#fff",
-    borderTop: "1px solid #e2e8f0",
-    display: "flex",
-    justifyContent: "space-around",
-    padding: "10px 0",
-  },
-  navBtn: {
-    background: "none",
-    border: "none",
-    fontSize: 13,
-    cursor: "pointer",
-  },
+  nav: { position: "fixed", bottom: 0, left: 0, right: 0, background: "#fff", borderTop: "1px solid #e2e8f0", display: "flex", justifyContent: "space-around", padding: "10px 0" },
+  navBtn: { background: "none", border: "none", fontSize: 13, cursor: "pointer" },
 };
